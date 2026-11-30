@@ -22,7 +22,7 @@ notedlinks:
     link: "https://www.canada.ca/en/revenue-agency/corporate/contact-information.html"
   - title: "Repository sitemap"
     link: "https://cra-proto.github.io/contact-redesign/index.html"
-script: "https://cra-test-arc.canada.ca/contact-redesign/en/revenue-agency/corporate/contact-information/contact-information-new-design.js"
+script: "tab-panel.js"
 ---
 <!--Test to check scroll in iOS for lightbox//-->
 <style>
@@ -295,15 +295,7 @@ body.wb-modal {
     <div class="row"></div>
 </div>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js" integrity="sha384-rY/jv8mMhqDabXSo+UCggqKtdmBfd3qC2/KvyTDNQ6PcUJXaxK1tMepoQda4g5vB" crossorigin="anonymous"></script>
- <script>
-      $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
 
-            
-    $("details").removeAttr("role");
-            $(".tgl-panel").attr("role", "tabpanel");
-      });
-    </script>
 <script>
 		$('span[data-json-replace]').on("wb-contentupdated", function (event, data) {
 		 let obj;
