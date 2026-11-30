@@ -44,7 +44,7 @@ function focusNewFieldset(currentFieldset) {
 }
 
 // Bind once, outside wb-ready
-$(document).on("click keydown", "label", input[type='radio']", function (e) {
+$(document).on("click keydown", "label, input[type='radio']", function (e) {
     const oe = e.originalEvent;
 
     if ((oe && oe.pointerType) || e.key === "Tab") {
