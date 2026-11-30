@@ -39,7 +39,8 @@ function focusNewFieldset(currentFieldset) {
     
     $target[0].scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
-        block: "nearest"
+       // block: "nearest"
+        block: "start"
     });
 }
 
