@@ -13,6 +13,6 @@ $(this).attr({"role": "list", "aria-roledescription": "Tabs"});
       });*/
  $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
   $(".tgl-panel").attr({
-        "role": "region", "aria-label": "Tab panel"
+        "role": "presentation", "aria-label": "Tab panel"
     });
  });
