@@ -1,4 +1,4 @@
-  $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
+/*  $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
 $(this).attr({"role": "list", "aria-roledescription": "Tabs"});
             
     $("details").removeAttr("role");
@@ -10,4 +10,9 @@ $(this).attr({"role": "list", "aria-roledescription": "Tabs"});
             $(".tgl-panel").attr({
         "role": "region", "aria-label": "Tab panel"
     });
-      });
+      });*/
+ $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
+  $(".tgl-panel").attr({
+        "role": "region", "aria-label": "Tab panel"
+    });
+ });
