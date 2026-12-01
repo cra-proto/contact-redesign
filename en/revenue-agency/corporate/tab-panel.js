@@ -8,6 +8,6 @@ $(this).attr({"role": "list", "aria-roledescription": "Tabs"});
     });
           
             $(".tgl-panel").attr({
-        "role": "tabpanel"
+        "role": "region", "aria-label": "Tab panel"
     });
       });
