@@ -1,11 +1,13 @@
   $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
-$(this).attr("aria-roledescription", "Tab design");
+$(this).attr({"role": "list", "aria-roledescription": "Tabs"});
             
     $("details").removeAttr("role");
-      
+      $("summary").attr({
+        "role": "listitem",
+        "aria-roledescription": "Tab X of 3 selected"
+    });
           
             $(".tgl-panel").attr({
-        "role": "tabpanel",
-        "aria-roledescription": "Tab panel"
+        "role": "tabpanel"
     });
       });
