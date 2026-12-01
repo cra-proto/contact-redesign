@@ -18,7 +18,7 @@ $(this).attr({"role": "list", "aria-roledescription": "Tabs"});
  const $details = $('details');
 
     // Listen for the toggle event on <details>
-    $details.on('toggle', function() {
+    $details.each('toggle', function() {
         // Check if <details> is open
         if ($details.prop('open')) {
             $details.attr('aria-expanded', 'true');
