@@ -1,5 +1,5 @@
   $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
-$(this).attr("aria-roledescription": "Tab design");
+$(this).attr("aria-roledescription", "Tab design");
             
     $("details").removeAttr("role");
       
