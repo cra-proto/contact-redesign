@@ -4,7 +4,7 @@
     $("details").removeAttr("role");
         $("summary").removeAttr("role");  
           $("summary").wrapInner("<span class='tabs'></span>");
-         $(".tabs").attr("role", "tab");
+      //   $(".tabs").attr("role", "tab");
           
             $(".tgl-panel").attr("role", "tabpanel");
       });
