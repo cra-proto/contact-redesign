@@ -1,5 +1,5 @@
   $( ".wb-tabs" ).on( "wb-ready.wb-tabs", function( event ) {
-
+$(this).removeAttr("role");
             
     $("details").removeAttr("role");
         $("summary").removeAttr("role");  
