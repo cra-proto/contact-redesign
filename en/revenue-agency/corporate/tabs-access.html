@@ -304,31 +304,11 @@ body.wb-modal {
 
 
 <script>
-		$('span[data-json-replace]').on("wb-contentupdated", function (event, data) {
-		 let obj;
-			switch (wb.lang) {
-			case "en":
-			obj = {
-				"wt": "Wait times are",
-			"na": "Not available",
-				"--": ["#waittime-lbx", "Not available", ""],
-				"lineFull": ["#linefull-lbx", "Directing calls to automated service"],
-				"lineClosed": ["#lineclosed-lbx", "Outside service hours"]
-			  };
-			  break;
-			case "fr":
-			  obj = {
-			 "wt": "Temps d’attente",
-			 "na": "Non disponible",
-				"--": ["#waittime-lbx", "Temps d’attente", ""],
-				"lineFull": ["#linefull-lbx", "Acheminement d'appels au service automatisé"],
-				"lineClosed": ["#lineclosed-lbx", "En dehors des heures de service"]
-			  };
-		  }
-		  const key = $(this).text();
-		  if (key in obj) {
-			$(this).replaceWith('<a href="' + obj[key][0] + '" class="wb-lbx"><span class="wb-inv">'+ obj.wt + ' </span>' + obj.na + '<span class="wb-inv"> - ' + obj[key][1] + '</span></a>');
-			$(".wb-lbx").trigger("wb-init.wb-lbx");
-		  }
-		});
+	  document.querySelectorAll('details').forEach(details => {
+  const summary = details.querySelector('summary');
+
+  details.addEventListener('toggle', () => {
+    summary.setAttribute('aria-expanded', details.open);
+  });
+});
 			   </script>
