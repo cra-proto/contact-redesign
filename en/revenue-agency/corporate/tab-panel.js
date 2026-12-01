@@ -25,6 +25,5 @@ $(this).attr({"role": "list", "aria-roledescription": "Tabs"});
         } else {
             $details.attr('aria-expanded', 'false');
         }
-    });
-             
+    });  
  });
