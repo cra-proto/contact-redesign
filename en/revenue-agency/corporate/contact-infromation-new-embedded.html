@@ -168,10 +168,10 @@ body.wb-modal {
     outline: 3px solid #1354ec;
     outline-offset: 3px;
 }
-.tabs details:not([open]), .tabs summary, .tabs details[open] summary {
+.tabs details[role="tabpanel"]:not([open]), .tabs details[role="tabpanel"] summary, .tabs details[role="tabpanel"][open] summary {
     display: none!important;
 }
-.tabs details[open] {
+.tabs details[role="tabpanel"][open] {
     display: block;
     margin-top: 10px;
 }   
@@ -322,6 +322,7 @@ body.wb-modal {
                   
                 </header>
                 <div class="panel-body">
+					<p>Details above tabs</p>
 <div class="tabs"  role="region"  aria-roledescription="tabbed interface" aria-labelledby="tabheader">
         <div class="tab-container">
             <ul class="list-inline d-flex max-content mrgn-bttm-0 automatic" role="tablist" >
