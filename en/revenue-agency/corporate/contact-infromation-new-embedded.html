@@ -134,7 +134,47 @@ body.wb-modal {
    .checkbox+.checkbox, .radio+.radio {
     margin-top: 0px;
 }
-    
+ .tabs {
+    box-shadow: 0 0.125rem 0.5rem 0.125rem #00000010;
+    margin-bottom: 20px;
+    border: 2px solid #ccc;
+}
+.tab-container {
+    background-color: rgb(242, 242, 242);
+    padding: 10px;
+}
+.tabs .btn-tab[aria-selected="true"] {
+    border: 2px solid #333;
+    padding: 4px 6px;
+    background-color: #fff;
+}
+.btn-tab {
+    background-color: transparent;
+    border: 0px;
+    border-radius: 6px;
+    font-size: clamp(14px, 2vw, 20px);
+    padding: 6px 8px;
+}
+.tabs .automatic li {
+    align-items: stretch;
+    position: relative;
+    margin: 0;
+    padding: 0 6px;
+}
+[role="presentation"]:not(:last-child) {
+    border-right: 2px solid #00000010;
+}
+.tabs .btn-tab:focus, .tabs .btn-tab:hover {
+    outline: 3px solid #1354ec;
+    outline-offset: 3px;
+}
+.tabs details:not([open]), .tabs summary, .tabs details[open] summary {
+    display: none!important;
+}
+.tabs details[open] {
+    display: block;
+    margin-top: 10px;
+}   
 </style>
 <div class="container">
     <h1 property="name" id="wb-cont" dir="ltr" class="mrgn-bttm-lg">Contact the Canada Revenue Agency (CRA)</h1>
@@ -246,7 +286,7 @@ body.wb-modal {
  <ul>
                 <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>Find the right payment method</li>
                 <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>Find a due date for a payment</li>
-                <li data-wb-fieldflow='{"action": "toggle", "toggle": "#payments-confirm-correct"}'>Confirm or correct a payment</li>
+                <li data-wb-fieldflow='{"action": "toggle", "toggle": "#results"}'>Confirm or correct a payment</li>
                 <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>If you are unable to pay</li>
 	
               </ul>
@@ -276,18 +316,29 @@ body.wb-modal {
 <section id="result" class="hidden">
 
 	
-	<div class="panel panel-default brdr-rds-0 panel-primary" role="region" aria-label="Result">
+	<div class="panel  brdr-rds-0 panel-primary" role="region" aria-label="Result">
                 <header class="panel-heading max-content brdr-rght brdr-bttm brdr-rds-0">
-                    <h4 class="panel-title"><span class="small">Based on your responses, here is a result for</span><br>Confirming or correcting a payment</h4>
+                    <h4 class="panel-title" id="tabheader"><span class="small">Based on your responses, here is a result for</span><br>Confirming or correcting a payment</h4>
                   
                 </header>
                 <div class="panel-body">
-                   <div class="wb-tabs ignore-session">
-            <div class="tabpanels">
-                <details id="details-panel1" class="wb-details-close">
-                    <summary class="py-3"><span class="px-3 center-block"><span class="fas fa-lg fa-desktop px-1" aria-hidden="true"></span><br class="hidden-xs hidden-sm">
-                            Online</span></summary>
-                    <p>You may be able to resolve your question without calling.</p>
+<div class="tabs"  role="region"  aria-roledescription="tabbed interface" aria-labelledby="tabheader">
+        <div class="tab-container">
+            <ul class="list-inline d-flex max-content mrgn-bttm-0 automatic" role="tablist" >
+                <li role="presentation">
+                    <button role="tab" aria-selected="false" class="btn-tab" id="tab-1" aria-controls="tabpanel-1"><span class="fas fa-lg fa-desktop px-1"></span><br>
+                    Online</button>
+                </li>
+                <li role="presentation">
+                    <button role="tab" aria-selected="false" class="btn-tab"  id="tab-2" aria-controls="tabpanel-2"><span class="fas fa-lg fa-phone-alt px-1"></span><br>
+                    By phone</button>
+                </li>
+            </ul>
+        </div>
+        <div class="tabpanel-container">
+            <details id="tabpanel-1" class="brdr-0 mrgn-bttm-0" open  role="tabpanel" tabindex="0" aria-labelledby="tab-1" >
+                <summary>Online</summary>
+                <p>You may be able to resolve your question without calling.</p>
                     <h4 id="cra-acct">CRA account</h4>
                     <p>Use your individual or business CRA Account to:</p>
                     <div class="row mrgn-lft-0 mrgn-rght-0">
@@ -307,12 +358,10 @@ body.wb-modal {
                             </ul>
                         </div>
                     </div>
-
-                </details>
-                <details id="details-panel2" class="wb-details-close">
-                    <summary class="py-3"><span class="px-3 center-block"><span class="fas fa-lg fa-phone-alt px-1" aria-hidden="true"></span><br class="hidden-xs hidden-sm">
-                            By phone</span></summary>
-                  <details class="mrgn-tp-lg">
+            </details>
+            <details id="tabpanel-2" class="brdr-0 mrgn-bttm-0"  role="tabpanel" tabindex="0" aria-labelledby="tab-2">
+                <summary>By phone</summary>
+                 <details class="mrgn-tp-lg">
                         <summary class="py-2">
                             <h4>Individual tax account</h4>
                         </summary>
@@ -582,9 +631,15 @@ body.wb-modal {
                             </li>
                         </ul>
                     </details>
-                </details>
-            </div>
+            </details>
+           
         </div>
+    </div>
+
+
+
+					
+         
                 </div>
             </div>
 </section>
@@ -787,3 +842,133 @@ body.wb-modal {
 		  }
 		});
 			   </script>
+<script>
+  'use strict';
+
+class TabsAutomatic {
+  constructor(groupNode) {
+    this.tablistNode = groupNode;
+
+    this.tabs = [];
+
+    this.firstTab = null;
+    this.lastTab = null;
+
+    this.tabs = Array.from(this.tablistNode.querySelectorAll('[role=tab]'));
+    this.tabpanels = [];
+
+    for (var i = 0; i < this.tabs.length; i += 1) {
+      var tab = this.tabs[i];
+      var tabpanel = document.getElementById(tab.getAttribute('aria-controls'));
+
+      tab.tabIndex = -1;
+      tab.setAttribute('aria-selected', 'false');
+      this.tabpanels.push(tabpanel);
+
+      tab.addEventListener('keydown', this.onKeydown.bind(this));
+      tab.addEventListener('click', this.onClick.bind(this));
+
+      if (!this.firstTab) {
+        this.firstTab = tab;
+      }
+      this.lastTab = tab;
+    }
+
+    this.setSelectedTab(this.firstTab, false);
+  }
+
+  setSelectedTab(currentTab, setFocus) {
+    if (typeof setFocus !== 'boolean') {
+      setFocus = true;
+    }
+    for (var i = 0; i < this.tabs.length; i += 1) {
+      var tab = this.tabs[i];
+      if (currentTab === tab) {
+        tab.setAttribute('aria-selected', 'true');
+        tab.removeAttribute('tabindex');
+        this.tabpanels[i].open = true;
+        if (setFocus) {
+          tab.focus();
+        }
+      } else {
+        tab.setAttribute('aria-selected', 'false');
+        tab.tabIndex = -1;
+        this.tabpanels[i].open = false;
+      }
+    }
+  }
+
+  setSelectedToPreviousTab(currentTab) {
+    var index;
+
+    if (currentTab === this.firstTab) {
+      this.setSelectedTab(this.lastTab);
+    } else {
+      index = this.tabs.indexOf(currentTab);
+      this.setSelectedTab(this.tabs[index - 1]);
+    }
+  }
+
+  setSelectedToNextTab(currentTab) {
+    var index;
+
+    if (currentTab === this.lastTab) {
+      this.setSelectedTab(this.firstTab);
+    } else {
+      index = this.tabs.indexOf(currentTab);
+      this.setSelectedTab(this.tabs[index + 1]);
+    }
+  }
+
+  /* EVENT HANDLERS */
+
+  onKeydown(event) {
+    var tgt = event.currentTarget,
+      flag = false;
+
+    switch (event.key) {
+      case 'ArrowLeft':
+        this.setSelectedToPreviousTab(tgt);
+        flag = true;
+        break;
+
+      case 'ArrowRight':
+        this.setSelectedToNextTab(tgt);
+        flag = true;
+        break;
+
+      case 'Home':
+        this.setSelectedTab(this.firstTab);
+        flag = true;
+        break;
+
+      case 'End':
+        this.setSelectedTab(this.lastTab);
+        flag = true;
+        break;
+
+      default:
+        break;
+    }
+
+    if (flag) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+  }
+
+  onClick(event) {
+    this.setSelectedTab(event.currentTarget);
+  }
+}
+
+// Initialize tablist
+
+window.addEventListener('load', function () {
+  var tablists = document.querySelectorAll('[role=tablist].automatic');
+  for (var i = 0; i < tablists.length; i++) {
+    new TabsAutomatic(tablists[i]);
+  }
+});
+
+    </script>
