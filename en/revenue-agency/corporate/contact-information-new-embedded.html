@@ -172,7 +172,8 @@ body.wb-modal {
     display: none!important;
 }
 .tabs details[role="tabpanel"][open] {
-    display: block;
+    background-color: #fff;
+	display: block;
     margin-top: 10px;
 	padding-left: 0.75em;
 	padding-right: 0.75em;
@@ -315,19 +316,15 @@ body.wb-modal {
 		<div aria-live="polite">
 	<p id="end-yes" class="results hidden fade in"><a href="#mid-screen-yes" aria-controls="mid-screen-yes"  role="button" class="wb-lbx btn btn-primary btn-lg h3 mrgn-tp-0 py-3 px-3">Here is the answer to yes</a></p>		
 
-<section id="result" class="results hidden">
+<section id="result" class="results hidden brdr-tp" role="region" aria-label="Result">
 
 	
-	<div class="panel  brdr-rds-0 panel-primary" role="region" aria-label="Result">
-                <header class="panel-heading max-content brdr-rght brdr-bttm brdr-rds-0">
-                    <h3 class="panel-title"><span class="small">Based on your responses, here is a result for</span><br>Confirming or correcting a payment</h3>
-                  
-                </header>
-                <div class="panel-body">
+
+       <h3 class="panel-title"><span class="small">Based on your responses, here is a result for </span><br>Confirming or correcting a payment</h3>
+                 
 					<p>Details above tabs</p>
-				</div>
-	</div>
-	<h4  id="tabheader">Ways to get help</h4>
+		
+	<h4 id="tabheader">Ways to get help</h4>
 <div class="tabs"  role="region"  aria-roledescription="Tabbed interface" aria-labelledby="tabheader">
         <div class="tab-container">
             <ul class="list-inline d-flex max-content mrgn-bttm-0 automatic" role="tablist" >
