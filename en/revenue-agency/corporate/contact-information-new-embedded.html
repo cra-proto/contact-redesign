@@ -314,18 +314,21 @@ body.wb-modal {
 </div>
 		<div aria-live="polite">
 	<p id="end-yes" class="results hidden fade in"><a href="#mid-screen-yes" aria-controls="mid-screen-yes"  role="button" class="wb-lbx btn btn-primary btn-lg h3 mrgn-tp-0 py-3 px-3">Here is the answer to yes</a></p>		
-<p id="payments-confirm-correct" class="results hidden fade in"><button class="btn btn-primary btn-lg h3 mrgn-tp-0 py-3 px-3" data-wb-doaction='[{"action": "removeClass", "source": "#result", "class": "hidden"}, {"action": "addClass", "source": "#payments-confirm-correct", "class": "hidden"}]'>We have an answer for you</button></p>
-<section id="result" class="hidden">
+
+<section id="result" class="results hidden">
 
 	
 	<div class="panel  brdr-rds-0 panel-primary" role="region" aria-label="Result">
                 <header class="panel-heading max-content brdr-rght brdr-bttm brdr-rds-0">
-                    <h4 class="panel-title" id="tabheader"><span class="small">Based on your responses, here is a result for</span><br>Confirming or correcting a payment</h4>
+                    <h3 class="panel-title"><span class="small">Based on your responses, here is a result for</span><br>Confirming or correcting a payment</h3>
                   
                 </header>
                 <div class="panel-body">
 					<p>Details above tabs</p>
-<div class="tabs"  role="region"  aria-roledescription="tabbed interface" aria-labelledby="tabheader">
+				</div>
+	</div>
+	<h4  id="tabheader">Ways to get help</h4>
+<div class="tabs"  role="region"  aria-roledescription="Tabbed interface" aria-labelledby="tabheader">
         <div class="tab-container">
             <ul class="list-inline d-flex max-content mrgn-bttm-0 automatic" role="tablist" >
                 <li role="presentation">
@@ -339,7 +342,7 @@ body.wb-modal {
             </ul>
         </div>
         <div class="tabpanel-container">
-            <details id="tabpanel-1" class="brdr-0 mrgn-bttm-0" open  role="tabpanel" tabindex="0" aria-labelledby="tab-1" >
+            <details id="tabpanel-1" class="brdr-0 mrgn-bttm-0" open  role="tabpanel" tabindex="0" aria-labelledby="tab-1">
                 <summary>Online</summary>
                 <p>You may be able to resolve your question without calling.</p>
                     <h4 id="cra-acct">CRA account</h4>
@@ -635,15 +638,7 @@ body.wb-modal {
                         </ul>
                     </details>
             </details>
-           
-        </div>
-    </div>
-
-
-
-					
-         
-                </div>
+                           </div>
             </div>
 </section>
 
