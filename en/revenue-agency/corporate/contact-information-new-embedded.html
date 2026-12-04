@@ -40,108 +40,91 @@ body.wb-modal {
 }
 </style>
 <style>
-		.bg-white {background-color: #fff;
-			
-			   padding: 20px;
-			   margin-top: 25px;
-			   margin-bottom: 25px;
-			  }
+@charset "utf-8";
+/* CSS Document */
+.bg-white {
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
 /*div[id*=wb-auto]:has(#next1)  
   
     {background-color: blue;} */
-    
 #interactive-contact fieldset:first-of-type {
-	column-gap: 10px;
-	display:grid;
-	grid-template-columns: repeat(1, minmax(0, 1fr));
-}
-#interactive-contact fieldset.wb-fieldflow-init, .results {
-	scroll-margin-top: 2em;
-}
- .icon-display {font-size: 1em;}
- @media screen and (min-width: 768px) {   
-	 .icon-display {font-size: 1.5em;}
-	#interactive-contact fieldset:first-of-type {
     column-gap: 10px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto 1fr 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
 }
-#interactive-contact fieldset:first-of-type>legend {grid-column: 1/3;}
-	#interactive-contact fieldset:first-of-type>.radio:last-child>label {
- grid-column-end: span 2;} 
- } 
-       
-
-
-             
-      
-       
+#interactive-contact fieldset.wb-fieldflow-init, .results {
+    scroll-margin-top: 2em;
+}
+.icon-display {
+    font-size: 1em;
+}
+@media screen and (min-width: 768px) {
+    .icon-display {
+        font-size: 1.5em;
+    }
+    #interactive-contact fieldset:first-of-type {
+        column-gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto 1fr 1fr;
+        grid-template-rows: auto;
+    }
+    #interactive-contact fieldset:first-of-type > legend {
+        grid-column: 1/3;
+    }
+    #interactive-contact fieldset:first-of-type > .radio:last-child > label {
+        grid-column-end: span 2;
+    }
+}
 /*#interactive-contact fieldset:first-of-type>legend {display:block; grid-column: 1/-1;}*/
-   
-     
-    
-       
-       
-       
 #interactive-contact fieldset:first-of-type input[type=radio] {
-     
     margin-left: 10px;
     opacity: 0;
     z-index: 2;
- 
-           
-       } 
+}
 #interactive-contact fieldset:first-of-type .radio {
-  
-    margin-top: 0px;
-
-}
-	
-#interactive-contact fieldset:first-of-type .radio>label {
-          border: 1px solid black;
-         margin-top:0px;
-        padding: 5px 5px 10px 10px;
-           
-       }
- #interactive-contact fieldset:first-of-type .radio:has(.leave)>label {
-          border: 0px;
-         margin-top:0px;
-        
-           
-       }
-#interactive-contact  fieldset:first-of-type .radio>label {
-      /*    display: flex;*/
-        align-items: center;*/
-	/*  font-size: 1.2em;*/
-  /*  font-weight: 600!important;*/
-	padding: 5px 15px 10px 15px;
-      height: 100%;  
-	width: 100%;
-    /*     line-height: 1.3;*/  
-       }   
-       
-       
-#interactive-contact fieldset:first-of-type .radio>label:hover, fieldset:first-of-type .radio>label:has(input[type=radio]:focus)
-       {outline: 3px solid blue;
-       background-color:aliceblue;
-           outline-offset: 2px;
-       }
-       
-       
-       
-#interactive-contact fieldset:first-of-type  .radio>label:has(input[type=radio]:checked)
-       {background-color: lightblue;
-       outline: 2px solid blue;
-       }
-       
- #interactive-contact  fieldset:not(:first-of-type) {margin-top: 40px;} 
-   .checkbox+.checkbox, .radio+.radio {
     margin-top: 0px;
 }
- .tabs {
-   /* box-shadow: 0 0.125rem 0.5rem 0.125rem #00000010;
+#interactive-contact fieldset:first-of-type .radio > label {
+    border: 1px solid black;
+    margin-top: 0px;
+    padding: 5px 5px 10px 10px;
+}
+#interactive-contact fieldset:first-of-type .radio:has(.leave) > label {
+    border: 0px;
+    margin-top: 0px;
+}
+#interactive-contact fieldset:first-of-type .radio > label {
+    /*    display: flex;*/
+    align-items: center;
+    */ /*  font-size: 1.2em;*/
+    /*  font-weight: 600!important;*/
+    padding: 5px 15px 10px 15px;
+    height: 100%;
+    width: 100%;
+    /*     line-height: 1.3;*/
+}
+#interactive-contact fieldset:first-of-type .radio > label:hover, fieldset:first-of-type .radio > label:has(input[type=radio]:focus) {
+    outline: 3px solid blue;
+    background-color: aliceblue;
+    outline-offset: 2px;
+}
+#interactive-contact fieldset:first-of-type .radio > label:has(input[type=radio]:checked) {
+    background-color: lightblue;
+    outline: 2px solid blue;
+}
+#interactive-contact fieldset:not(:first-of-type) {
+    margin-top: 40px;
+}
+.checkbox + .checkbox, .radio + .radio {
+    margin-top: 0px;
+}
+.tabs {
+    /* box-shadow: 0 0.125rem 0.5rem 0.125rem #00000010;
     margin-bottom: 20px;*/
     border: 2px solid #ccc;
 }
@@ -174,16 +157,16 @@ body.wb-modal {
     outline: 3px solid #1354ec;
     outline-offset: 3px;
 }
-.tabs details[role="tabpanel"]:not([open]), .tabs details[role="tabpanel"]>summary, .tabs details[role="tabpanel"][open]>summary {
-    display: none!important;
+.tabs details[role="tabpanel"]:not([open]), .tabs details[role="tabpanel"] > summary, .tabs details[role="tabpanel"][open] > summary {
+    display: none !important;
 }
 .tabs details[role="tabpanel"][open] {
     background-color: #fff;
-	display: block;
+    display: block;
     margin-top: 10px;
-	padding-left: 0.75em;
-	padding-right: 0.75em;
-}   
+    padding-left: 0.75em;
+    padding-right: 0.75em;
+}
 </style>
 <div class="container">
     <h1 property="name" id="wb-cont" dir="ltr" class="mrgn-bttm-lg">Contact the Canada Revenue Agency (CRA)</h1>
