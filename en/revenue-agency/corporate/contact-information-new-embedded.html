@@ -316,15 +316,18 @@ body.wb-modal {
 		<div aria-live="polite">
 	<p id="end-yes" class="results hidden fade in"><a href="#mid-screen-yes" aria-controls="mid-screen-yes"  role="button" class="wb-lbx btn btn-primary btn-lg h3 mrgn-tp-0 py-3 px-3">Here is the answer to yes</a></p>		
 
-<section id="result" class="results hidden brdr-tp" role="region" aria-label="Result">
+<section id="result" class="panel panel-info results hidden " role="region" aria-label="Result">
 
 	
-
-       <h3 class="mrgn-tp-sm"><span class="small">Based on your responses, here is a result for </span><br>Confirming or correcting a payment</h3>
-                 
+<header class="panel-heading">
+       <h3 class="panel-title"><span class="small">Based on your responses, here is a result for </span><br>Confirming or correcting a payment</h3>
+</header>
+	<div class="panel-body mrgn-bttm-0">
 					<p>Details above tabs</p>
 		
 	<h4 id="tabheader">Ways to get help</h4>
+	</div>
+	<div class="panel-body p-0 p-sm-3">
 <div class="tabs"  role="region"  aria-roledescription="Tabbed interface" aria-labelledby="tabheader">
         <div class="tab-container">
             <ul class="list-inline d-flex max-content mrgn-bttm-0 automatic" role="tablist" >
@@ -637,6 +640,8 @@ body.wb-modal {
             </details>
                            </div>
             </div>
+		</div>
+</div>
 </section>
 
       
