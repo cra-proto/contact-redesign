@@ -1,0 +1,77 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 315" role="img" aria-labelledby="title desc">
+        <title id="title">Canadian document</title>
+        <desc id="desc">A document containing a simplified maple leaf, centred inside a rounded blue diamond.</desc>
+        <defs>
+            <style>
+      .tile {
+        fill: none;
+        stroke: #58a6dc;
+        stroke-width: 8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .icon {
+        fill: none;
+        stroke: #005776;
+        stroke-width: 8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+        </defs>
+        <g id="tiles">
+            <rect class="tile" x="29.5" y="29.5" width="256" height="256" rx="74.48" ry="74.48" transform="translate(380.24 157.5) rotate(135)"/>
+        </g>
+        <g id="icons">
+        <!-- Document outline and folded corner -->
+        <path class="icon" d="M105 75.5h67l50.5 50.5v98.8c0 8.1-7.1 14.7-15.9 14.7h-99.2c-8.8 0-15.9-6.6-15.9-14.7V90.2c0-8.1 7.1-14.7 15.9-14.7Z"/>
+        <path class="icon" d="M172 75.5V113c0 7.2 5.9 13.1 13.1 13.1h37.4"/>
+        
+        <!-- Simplified closed maple leaf with integrated stem -->
+        <g xmlns="http://www.w3.org/2000/svg" transform="translate(70.875 78.875) scale(0.55)">
+             <path xmlns="http://www.w3.org/2000/svg" 
+              d="M116 204 
+                 L81 175 
+                 Q78 172 82 168 
+                 L84 165 
+                 L78 141 
+                 Q77 137 82 139 
+                 L97 144 
+                 Q102 146 105 140 
+                 L108 133 
+                Q111 129 115 133 
+                 L130 149 
+                 Q134 153 133 147 
+                 L125 110 
+                 Q124 105 129 109 
+                 L137 112 
+                 Q141 114 144 109 
+                 L154 89 
+                 Q157 83 160 89 
+                 L171 110 
+                 Q173 114 177 112 
+                 L185 108 
+                 Q190 105 189 111 
+                 L182 148 
+                 Q181 153 185 149 
+                 L201 133 
+                 Q205 129 208 133 
+                 L212 140 
+                 Q215 146 220 144 
+                 L235 140 
+                 Q239 139 237 145 
+                 L233 165 
+                 L236 168 
+                 Q240 172 235 176 
+                 L200 204 
+                 L218 227 
+                 L169 221 
+                 L169 252 
+                 Q169 257 164 257 
+                 H151 
+                 Q146 257 146 252 
+                 L146 221 
+                 L97 227 
+                 Z" class="icon"/>
+        </g>
+    </svg>

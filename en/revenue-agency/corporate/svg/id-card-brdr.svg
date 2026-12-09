@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 315">
+  <defs>
+    <style>
+      .cls-1 {
+        fill-rule: evenodd;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+        stroke-linecap: round;
+        stroke-width: 8px;
+      }
+
+      .cls-1, .cls-3 {
+        stroke: #005776;
+        stroke-linejoin: round;
+      }
+
+      .cls-2 {
+        stroke: #58a6dc;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g id="tiles">
+    <rect class="cls-2" x="29.5" y="29.5" width="256" height="256" rx="74.48" ry="74.48" transform="translate(380.24 157.5) rotate(135)"/>
+  </g>
+  <g id="icons">
+    <g>
+      <rect class="cls-3" x="64.53" y="98.65" width="185.94" height="117.71" rx="15.17" ry="15.17"/>
+      <line class="cls-3" x1="85.71" y1="144.46" x2="129.41" y2="144.46"/>
+      <line class="cls-3" x1="85.71" y1="125.34" x2="144.55" y2="125.34"/>
+      <line class="cls-3" x1="85.71" y1="165.86" x2="144.55" y2="165.86"/>
+      <line class="cls-3" x1="85.71" y1="187.25" x2="115.63" y2="187.25"/>
+      <g>
+        <circle class="cls-3" cx="197.01" cy="145.64" r="18.04"/>
+        <path class="cls-1" d="M225.23,191.91c0-15.59-12.64-28.22-28.22-28.22s-28.22,12.64-28.22,28.22"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 315">
+  <defs>
+    <style>
+      .border {
+        fill: none;
+        stroke: #58a6dc;
+        stroke-width: 8px;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+      }
+
+      .icon {
+        fill: none;
+        stroke: #005776;
+        stroke-width: 8px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  <!-- Rounded diamond border -->
+  <rect
+    class="border"
+    x="29.5"
+    y="29.5"
+    width="256"
+    height="256"
+    rx="74.48"
+    ry="74.48"
+    transform="translate(380.24 157.5) rotate(135)"
+  />
+
+ <!-- Dollar sign -->
+<g class="icon" transform="translate(0 -15)">
+  <!-- Upper vertical stroke -->
+  <line x1="157.5" y1="110" x2="157.5" y2="83" />
+
+  <!-- Lower vertical stroke -->
+  <line x1="157.5" y1="232" x2="157.5" y2="263" />
+
+  <!-- S shape -->
+  <path d="
+      M 197 112
+      H 137
+      C 120 112 107 125 107 141
+      C 107 158 120 171 137 171
+      H 178
+      C 195 171 208 184 208 201
+      C 208 217 195 230 178 230
+      H 118
+    " />
+</g>
+</svg>
