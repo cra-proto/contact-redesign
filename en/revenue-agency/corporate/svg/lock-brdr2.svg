@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 315">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #58a6dc;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #005776;
+        stroke-miterlimit: 10;
+        stroke-width: 8px;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        stroke: #fff;
+        stroke-linecap: round;
+      }
+    </style>
+  </defs>
+  <g id="tiles">
+    <rect class="cls-1" x="29.5" y="29.5" width="256" height="256" rx="74.48" ry="74.48" transform="translate(380.24 157.5) rotate(135)"/>
+  </g>
+  <g id="icons">
+    <g>
+      <rect class="cls-2" x="97.78" y="139.07" width="119.43" height="101.08" rx="14.23" ry="14.23"/>
+      <path class="cls-2" d="M192.05,120.16v-15.91c0-16.24-13.17-29.41-29.41-29.41h-10.28c-16.24,0-29.41,13.17-29.41,29.41v15.91"/>
+      <g>
+        <path class="cls-3" d="M157.5,177.44c2.23,0,4.05,1.82,4.05,4.05s-1.82,4.05-4.05,4.05-4.05-1.82-4.05-4.05,1.82-4.05,4.05-4.05M157.5,169.44c-6.65,0-12.05,5.39-12.05,12.05s5.39,12.05,12.05,12.05,12.05-5.39,12.05-12.05-5.39-12.05-12.05-12.05h0Z"/>
+        <line class="cls-2" x1="157.5" y1="189.61" x2="157.5" y2="209.79"/>
+      </g>
+    </g>
+  </g>
+</svg>
