@@ -1,6 +1,6 @@
 ---
 layout: no-container
-title: "Contact the Canada Revenue Agency (CRA) [Field flow] - Canada.ca"
+title: "Contact the Canada Revenue Agency (CRA) [Embedded result] - Canada.ca"
 description: "Contact information for the Canada Revenue Agency, including CRA phone numbers for personal and business taxes, benefits, and more."
 subject: "Economics and Industry;Taxes"
 keywords: "contact cra, contact, CRA, contact information, phone number, contact us, contact info, mailing address, telephone number, hours, wait times, find CRA address, call CRA, send mail to CRA"
@@ -22,110 +22,159 @@ notedlinks:
     link: "https://www.canada.ca/en/revenue-agency/corporate/contact-information.html"
   - title: "Repository sitemap"
     link: "https://cra-proto.github.io/contact-redesign/index.html"
-script: "https://cra-test-arc.canada.ca/contact-redesign/en/revenue-agency/corporate/contact-information/contact-information-ff-alt.js"
+script: "https://cra-test-arc.canada.ca/contact-redesign/en/revenue-agency/corporate/contact-information/contact-information-new-design.js"
 ---
-
+<!--Test to check scroll in iOS for lightbox//-->
 <style>
+body.wb-modal {
+  /*  position: fixed;*/
+    overflow: hidden;
+   /* width: 100%;*/
+	overscroll-behavior: none;
+}
 
-		.bg-white {background-color: #fff;
-			
-			   padding: 20px;
-			   margin-top: 25px;
-			   margin-bottom: 25px;
-			  }
+.mfp-wrap {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+</style>
+<style>
+@charset "utf-8";
+/* CSS Document */
+.bg-white {
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
 /*div[id*=wb-auto]:has(#next1)  
   
     {background-color: blue;} */
-    
-fieldset {
-	column-gap: 10px;
-	display:grid;
-	grid-template-columns: repeat(1, minmax(0, 1fr));
+#interactive-contact fieldset:first-of-type {
+		row-gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
 }
-fieldset.wb-fieldflow-init, .results {
-	scroll-margin-bottom: 2em;
+#interactive-contact fieldset.wb-fieldflow-init, .results {
+    scroll-margin-top: 2em;
 }
- @media screen and (min-width: 768px) {    
-	 fieldset {
-		 column-gap: 10px;
-		 display:grid;
-		 grid-template-columns: repeat(2, minmax(0, 1fr));
-		  grid-auto-rows: 1fr;
-		 grid-template-rows: auto;
-	 }
-legend {grid-column: 1/3;}
-	 
- } 
-       
-    
-
-             
-      
-       
-legend {display:block; grid-column: 1/-1;}
-   
-     
-    
-       
-       
-       
-input[type=radio] {
-     
+.icon-display {
+    font-size: 1em;
+}
+@media screen and (min-width: 768px) {
+    .icon-display {
+        font-size: 1.5em;
+    }
+    #interactive-contact fieldset:first-of-type {
+        column-gap: 14px;
+		row-gap: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto 1fr 1fr;
+        grid-template-rows: auto;
+    }
+    #interactive-contact fieldset:first-of-type > legend {
+        grid-column: 1/3;
+		margin-bottom: 0;
+    }
+    #interactive-contact fieldset:first-of-type > .radio:last-child {
+        grid-column-end: span 2;
+    }
+}
+/*#interactive-contact fieldset:first-of-type>legend {display:block; grid-column: 1/-1;}*/
+#interactive-contact fieldset:first-of-type input[type=radio] {
     margin-left: 10px;
     opacity: 0;
     z-index: 2;
- 
-           
-       } 
-.radio {
-          border: 1px solid black;
-         margin-top:0px;
-        
-           
-       }
-.radio:has(.leave) {
-          border: 0px;
-         margin-top:0px;
-        
-           
-       }
-.radio>label {
-         display: flex;
-         /*align-items: center;*/
-	  font-size: 1.2em;
-    font-weight: 600!important;
-	padding: 5px 15px 10px 15px;
-      height: 100%;  
-         line-height: 1.3;  
-       }   
-       
-       
-.radio:hover, .radio:has(input[type=radio]:focus), .btn-results:hover
-       {outline: 3px solid blue;
-       background-color:aliceblue;
-           outline-offset: 2px;
-       }
-       
-       
-       
-  .radio:has(input[type=radio]:checked)
-       {background-color: lightblue;
-       outline: 2px solid blue;
-       }
-       
-  fieldset:not(:first-of-type) {margin-top: 40px;} 
-   .checkbox+.checkbox, .radio+.radio {
+}
+#interactive-contact fieldset:first-of-type .radio {
+    margin: 0px;
+}
+#interactive-contact fieldset:first-of-type .radio > label {
+    border: 2px solid #005776;
+	border-radius: 0.75rem;
+    margin-top: 0px;
+   /* padding: 5px 5px 10px 10px;*/
+	padding-left: 10px;
+}
+#interactive-contact fieldset:first-of-type .radio:has(.leave) > label {
+    border: 0px;
     margin-top: 0px;
 }
-       .btn-results {    
-      background-color: unset;
-    box-shadow: none;
-    border-color: transparent;
-    border: 2px solid black;
-    border-radius: 0; 
-           padding: 20px 25px;
-       }
-
+#interactive-contact fieldset:first-of-type .radio > label {
+    /*    display: flex;*/
+    align-items: center;
+    */ /*  font-size: 1.2em;*/
+    /*  font-weight: 600!important;*/
+    padding: 5px 15px 10px 15px;
+    height: 100%;
+    width: 100%;
+	
+    /*     line-height: 1.3;*/
+}
+#interactive-contact fieldset:first-of-type .radio > label .h4 {
+	font-weight: 100;
+}
+#interactive-contact fieldset:first-of-type .radio > label:hover, fieldset:first-of-type .radio > label:has(input[type=radio]:focus) {
+    outline: 3px solid blue;
+    background-color: aliceblue;
+    outline-offset: 2px;
+}
+#interactive-contact fieldset:first-of-type .radio > label:has(input[type=radio]:checked) {
+    background-color: lightblue;
+    outline: 2px solid blue;
+}
+#interactive-contact fieldset:not(:first-of-type) {
+    margin-top: 40px;
+}
+.checkbox + .checkbox, .radio + .radio {
+    margin-top: 0px;
+}
+.tabs {
+    /* box-shadow: 0 0.125rem 0.5rem 0.125rem #00000010;
+    margin-bottom: 20px;*/
+    border: 2px solid #ccc;
+}
+.tab-container {
+    background-color: rgb(242, 242, 242);
+    padding: 10px;
+}
+.tabs .btn-tab[aria-selected="true"] {
+    border: 2px solid #333;
+    padding: 4px 6px;
+    background-color: #fff;
+}
+.btn-tab {
+    background-color: transparent;
+    border: 0px;
+    border-radius: 6px;
+    font-size: clamp(14px, 2vw, 20px);
+    padding: 6px 8px;
+}
+.tabs .automatic li {
+    align-items: stretch;
+    position: relative;
+    margin: 0;
+    padding: 0 6px;
+}
+[role="presentation"]:not(:last-child) {
+    border-right: 2px solid #00000010;
+}
+.tabs .btn-tab:focus, .tabs .btn-tab:hover {
+    outline: 3px solid #1354ec;
+    outline-offset: 3px;
+}
+.tabs details[role="tabpanel"]:not([open]), .tabs details[role="tabpanel"] > summary, .tabs details[role="tabpanel"][open] > summary {
+    display: none !important;
+}
+.tabs details[role="tabpanel"][open] {
+    background-color: #fff;
+    display: block;
+    margin-top: 10px;
+    padding-left: 0.75em;
+    padding-right: 0.75em;
+}
 </style>
 <div class="container">
     <h1 property="name" id="wb-cont" dir="ltr" class="mrgn-bttm-lg">Contact the Canada Revenue Agency (CRA)</h1>
@@ -135,6 +184,7 @@ input[type=radio] {
     <!--<section data-ajax-replace="/content/dam/cra-arc/includes/strike.txt#en"></section> -->
     <!-- <section data-ajax-replace="/content/dam/cra-arc/includes/bn.txt#en"></section> -->
 </div>
+  <div class="well well-sm brdr-rds-0">
 <div class="contentfragment section">
     <div class="cmp-contentfragment" data-cmp-contentfragment-model="https://www.canada.ca/content/dam/cra-arc/content-fragments/contact-faqs/jcr:content/model" data-cmp-contentfragment-path="https://www.canada.ca/content/dam/cra-arc/content-fragments/contact-faqs">
         <div class="cmp-contentfragment__element cmp-contentfragment__element--main" data-cmp-contentfragment-element-type="string">
@@ -210,46 +260,389 @@ input[type=radio] {
         </div>
     </div>
 </div>
-  <div class="well well-sm brdr-rds-0">
+</div>
 <div class="container">
     <section class="bg-white">
+		
 <h2 class="mrgn-tp-0">Find an answer to common issues</h2>
-<form>
-   <div class="wb-fieldflow"  data-wb-fieldflow='{"noForm": true, "isoptional": true, "renderas": "radio", "base": {"isoptional": true, "renderas": "radio", "live": true}}'>
+		<p>Get online, phone and other assistance by letting us know what issue you are having.</p>
+		<p class="h3" id="loading"><span class="fas fa-spinner fa-pulse mrgn-rght-sm"></span>Loading</p>
+<form id="interactive-contact" class="hidden">
+   <div class="wb-fieldflow"  data-wb-fieldflow='{"noForm": true, "isoptional": true, "renderas": "radio", "unhideelm": "#interactive-contact", "hideelm": "#loading", "base": {"isoptional": true, "renderas": "radio", "gcChckbxrdio": true, "live": true}, "default": {"action":"addClass", "source": ".results, #payments-confirm-correct, #result", "class": "hidden", "live": true}}'>
   <p>What do you want to do?</p>  
 <ul>
-  <li>Access or change your CRA information or account </li>
-  <li>Understand your taxes, benefits and credits</li>
-  <li>Payments made or received
+  <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'><span class="pull-left col-xs-2 max-content p-0 mrgn-tp-sm"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/lock-brdr2.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Get help accessing your CRA account</span></li>
+  <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'><span class="pull-left col-xs-2 max-content p-0 mrgn-tp-sm"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/id-card.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Check status or update information</span></li>
+  <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'><span class="pull-left col-xs-2 max-content p-0 mrgn-tp-sm"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/hand-holding-checkmark-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Get help with taxes, benefits, credits and savings plans</span></li>
+	<li><span class="pull-left col-xs-2 max-content p-0 mrgn-tp-sm"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/dollar-sign-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Send or receive a payment</span>
   <div class="wb-fieldflow-sub">
  
     
-    <p>What kind payment do you need help with?</p>
+    <p>What kind of payment do you need help with?</p>
       <ul>
-        <li>The CRA is sending you money</li>
-        <li>You are sending, or sent the CRA money
-<div class="wb-fieldflow-sub">
-    <p>What do you need help with regarding sending money or sent money to the CRA?</p>
-              <ul>
-                <li>The right payment method for the amount owed</li>
-                <li>Due date for the amount owed</li>
-                <li data-wb-fieldflow='{"action": "toggle", "toggle": "#payments-confirm-correct"}'>Confirming or correcting a payment </li>
-                <li>Paying a debt over time</li>
+        <li>Sending a payment to the CRA
+		<div class="wb-fieldflow-sub">
+	<p>What do you need help with regarding sending a payment to the CRA as a business?</p>
+ <ul>
+                <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>Find the right payment method</li>
+                <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>Find a due date for a payment</li>
+                <li data-wb-fieldflow='{"action": "toggle", "toggle": "#result"}'>Confirm or correct a payment</li>
+                <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>If you are unable to pay</li>
+	
               </ul>
             </div>
+             
+		</li>
+        <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'>Expecting a payment from the CRA
+
         </li>
       </ul>
     </div>
     </li>
-  <li>Sending or receiving documentation</li>
-  <li>Business topics</li>
-  <li>None of the above</li>
+  <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'><span class="pull-left col-xs-2 max-content p-0 mrgn-tp-sm"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/document-maple-leaf.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Find, submit or receive documents</span></li>
+  <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'><span class="col-xs-2 col-sm-3 contact-img"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/briefcase-brdr.svg" class="" width="100%" height="100%"></span><span class="col-xs-10 col-sm-9 contact-label">Get help for your business</span></li>
+  <li data-wb-fieldflow='{"action": "append", "source": "#end-results"}'><span class="pull-left col-xs-2 col-sm-1 max-content p-0 mrgn-tp-sm"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/question-mark-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 col-sm-10 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">It's about something else</li>
 </ul>
     </div>
 </form>
 
+<div id="end-results" class="hidden" data-wb-fieldflow='{"default": {"action":"addClass", "source": ".results", "class": "hidden", "live": true}}'>
+	<p>Did you find the answer?</p>
+	<ul><li data-wb-fieldflow='{"action": "toggle", "toggle": "#end-yes"}'>Yes</li><li data-wb-fieldflow='{"action": "toggle", "toggle": "#end-no"}'>No</li></ul>
+</div>
 		<div aria-live="polite">
-		<div id="payments-confirm-correct" class="hidden fade in results">
+	<p id="end-yes" class="results hidden fade in"><a href="#mid-screen-yes" aria-controls="mid-screen-yes"  role="button" class="wb-lbx btn btn-primary btn-lg h3 mrgn-tp-0 py-3 px-3">Here is the answer to yes</a></p>		
+
+<section id="result" class="panel panel-info brdr-rds-0 results hidden mrgn-tp-lg" role="region" aria-label="Result">
+
+	
+<header class="panel-heading">
+       <h3 class="panel-title"><span class="small">Based on your responses, here is a result for </span><br>Confirming or correcting a payment</h3>
+</header>
+	<div class="panel-body pb-0">
+					<p>Details above tabs</p>
+		
+	<h4 id="tabheader">Ways to get help</h4>
+	</div>
+	<div class="panel-body px-0 pt-0 px-sm-3">
+<div class="tabs"  role="region"  aria-roledescription="Tabbed interface" aria-labelledby="tabheader">
+        <div class="tab-container">
+            <ul class="list-inline d-flex max-content mrgn-bttm-0 automatic" role="tablist" >
+                <li role="presentation">
+                    <button role="tab" aria-selected="false" class="btn-tab" id="tab-1" aria-controls="tabpanel-1"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/monitor-cursor2.svg" class="img-responsive center-block mrgn-tp-sm mrgn-bttm-sm"  height="30" width="45">Online</button>
+                </li>
+                <li role="presentation">
+                    <button role="tab" aria-selected="false" class="btn-tab"  id="tab-2" aria-controls="tabpanel-2"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/telephone2.svg" class="img-responsive center-block mrgn-tp-sm mrgn-bttm-sm" height="30" width="45">
+                    By phone</button>
+                </li>
+            </ul>
+        </div>
+        <div class="tabpanel-container">
+            <details id="tabpanel-1" class="brdr-0 mrgn-bttm-0" open  role="tabpanel" tabindex="0" aria-labelledby="tab-1">
+                <summary>Online</summary>
+                <p>You may be able to resolve your question without calling.</p>
+                    <h4 id="cra-acct">CRA account</h4>
+                    <p>Use your individual or business CRA Account to:</p>
+                    <div class="row mrgn-lft-0 mrgn-rght-0">
+                        <div class="col-sm-8">
+                            <ul>
+                                <li>Review payments you sent or expect to receive</li>
+                                <li>Correct a payment that went to the wrong place</li>
+                                <li>Make a payment to the CRA</li>
+                                <li>Chat online with a service agent</li>
+                                <li>Request a payment search or a refund search (business account only)</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4 col-md-3 p-0">
+                            <ul class="list-unstyled">
+                                <li><a class="btn btn-block btn-call-to-action" href="/en/revenue-agency/services/e-services/cra-login-services.html?supportSignIn=ConfirmPaymentOnlineTab">CRA sign in</a></li>
+                                <li><a href="/en/revenue-agency/services/e-services/cra-login-services/register-cra-sign-in-services.html" class="btn btn-block btn-default">Register for a CRA account</a></li>
+                            </ul>
+                        </div>
+                    </div>
+            </details>
+            <details id="tabpanel-2" class="brdr-0 mrgn-bttm-0"  role="tabpanel" tabindex="0" aria-labelledby="tab-2">
+                <summary>By phone</summary>
+                 <details class="mrgn-tp-lg">
+                        <summary class="py-2">
+                            <h4>Individual tax account</h4>
+                        </summary>
+                        <div id="ajax-before">
+                            <h5>Information you will need before you call</h5>
+                            <ul class="fa-ul">
+                                <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Social Insurance Number</li>
+                                <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Full name and date of birth</li>
+                                <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Complete address</li>
+                                <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>An assessed tax return, notice of assessment, other tax document, or be signed in to your CRA account</li>
+                            </ul>
+                            <details class="mrgn-tp-lg" id="third-party">
+                                <summary>Calling on behalf of someone else</summary>
+                                <p>If you’re calling on behalf of someone else, they must be present on the call to give their consent, or you must be authorized to call on their behalf.</p>
+                                <p>Learn more: <a href="/en/revenue-agency/services/tax/representative-authorization/overview.html">Authorize a representative</a></p>
+                            </details>
+                        </div>
+                        <h5>Phone number</h5>
+                        <p><span class="fas fa-phone-square-alt fa-3x fa-pull-left mrgn-rght-md mrgn-bttm-md"></span> <span class="wb-inv">All of Canada and United States except Yukon, Northwest Territories and
+                                Nunavut, see below for specified numbers</span> <strong class="nowrap fa-lg"><a href="tel:18009598281" class="no-undrln">1-800-959-8281<span class="wb-inv"> (opens up phone application)</span></a></strong><br>
+                            For self-service options and live service agents</p>
+                        <p>Use an <a href="#alt-phone">alternative phone number</a> if you live in a Canadian territory, are outside of Canada or the U.S., or use assistive technology.</p>
+                        <h5>Automated self-service</h5>
+                        <p>Self-service options are available for some issues (no wait times).</p>
+                        <dl class="dl-horizontal brdr-0 mrgn-bttm-xl">
+                            <dt>Self-service options</dt>
+                            <dd>
+                                <ul>
+                                    <li>Check account balance</li>
+                                    <li>Last payment amount and date</li>
+                                    <li>Where last payment was applied</li>
+                                </ul>
+                            </dd>
+                            <dt>Hours</dt>
+                            <dd>
+                                <p><strong class="nowrap">6 am to 3 am</strong> <small>Eastern time</small><br>
+                                    Monday to Sunday </p>
+                                <p>Available public holidays</p>
+                            </dd>
+                        </dl>
+                        <h5>Live service agents</h5>
+                        <p>Service agents are also available to help with your tax and benefit questions.</p>
+                        <dl class="dl-horizontal brdr-0 mrgn-bttm-xl">
+                            <dt>Wait times</dt>
+                            <dd>
+                                <div class="small nowrap"><strong>Wait time: </strong><span data-json-replace="#[waittime]/individual_en/value"><a class="wb-lbx" role="button" href="#waittime-lbx"><span class="wb-inv">Wait times are</span> Not
+                                            available</a></span></div>
+                                <div class="small nowrap"><strong>Updated: </strong><span data-json-replace="#[waittime]/updatedatetext_en/value"><span class="wb-inv">Wait times are
+                                            not available </span>--</span>
+                                    <abbr title="Eastern time">ET</abbr>
+                                </div>
+                            </dd>
+                            <dt>Hours</dt>
+                            <dd>
+                                <p><strong class="nowrap">8 am to 8 pm</strong> <small>Eastern time</small><br>
+                                    Monday to Friday</p>
+                                <p>Except <a href="/en/revenue-agency/services/tax/public-holidays.html">public holidays</a></p>
+                            </dd>
+                        </dl>
+                        <h4 id="alt-phone">Alternative phone numbers</h4>
+                        <p>Specific phone numbers for certain situations:</p>
+                        <ul class="list-unstyled lst-spcd">
+                            <li>
+                                <details id="ajax-territories">
+                                    <summary>Yukon, Northwest Territories and Nunavut residents</summary>
+                                    <p><strong class="nowrap"><a href="tel:18664261527" class="no-undrln">1-866-426-1527<span class="wb-inv"> (opens up phone application)</span></a></strong> </p>
+                                    <p>Only use this number if your area code is 867. If your area code is something else, call the general number at <span class="nowrap">1-800-959-8281</span>.</p>
+                                    <p>Service hours for 1-866-426-1527 are the same as those mentioned above for live service agents. You will be connected almost immediately.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Located outside of Canada and the U.S.</summary>
+                                    <p><strong class="nowrap"><span class="fas fa-phone-square-alt fa-lg  mrgn-rght-sm"></span><a href="tel:16139408495" class="no-undrln">1-613-940-8495<span class="wb-inv"> (opens up phone application)</span></a></strong> </p>
+                                    <p>The CRA only accepts collect calls made through a phone operator. Once your call is connected, you might hear a beep and experience a short delay.</p>
+                                    <p>Wait times and service hours are the same as those mentioned above for live service agents.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details id="ajax-accessibility">
+                                    <summary>TTY (Teletypewriter) and Canada VRS (Video Relay Service)</summary>
+                                    <dl class="dl-horizontal brdr-0" id="tty">
+                                        <dt>TTY number</dt>
+                                        <dd>1-800-665-0354</dd>
+                                        <dt>Canada VRS registration</dt>
+                                        <dd>
+                                            <p>Download the <a href="https://srvcanadavrs.ca/en/get-the-app/">VRS Canada app</a> to use the VRS phone line.</p>
+                                            <p>For more information, refer to <a href="https://srvcanadavrs.ca/en/">Canada VRS</a>.</p>
+                                        </dd>
+                                    </dl>
+                                    <p>You will be connected with a live agent, however there is no wait time for these services.</p>
+                                    <p>Service hours are the same as those mentioned above for live service agents. You will be connected almost immediately.</p>
+                                </details>
+                            </li>
+                        </ul>
+                    </details>
+                    <details class="mrgn-tp-lg">
+                        <summary class="py-2">
+                            <h4>Benefit account</h4>
+                        </summary>
+                        <div data-ajax-replace="#ajax-before"> </div>
+                        <h5>Phone number</h5>
+                        <p><span class="fas fa-phone-square-alt fa-3x fa-pull-left mrgn-rght-md mrgn-bttm-md"></span> <span class="wb-inv">All of Canada and United States except Yukon, Northwest Territories and
+                                Nunavut, see below for specified numbers</span> <strong class="nowrap fa-lg"><a href="tel:18003871193" class="no-undrln">1-800-387-1193<span class="wb-inv"> (opens up phone application)</span></a></strong><br>
+                            To speak with a live service agent</p>
+                        <p>Use an <a href="#alt-phone">alternative phone number</a> if you live in a Canadian territory, or use assistive technology.</p>
+                        <h5>Live service agents</h5>
+                        <p>Service agents are available to help with your tax and benefit questions.</p>
+                        <dl class="dl-horizontal brdr-0 mrgn-bttm-xl">
+                            <dt>Wait times</dt>
+                            <dd>
+                                <div class="small nowrap"><strong>Wait time: </strong><span data-json-replace="#[waittime]/benefit_en/value"><a class="wb-lbx" role="button" href="#waittime-lbx"><span class="wb-inv">Wait times are</span> Not
+                                            available</a></span></div>
+                                <div class="small nowrap"><strong>Updated: </strong><span data-json-replace="#[waittime]/updatedatetext_en/value"><span class="wb-inv">Wait times are
+                                            not available </span>--</span>
+                                    <abbr title="Eastern time">ET</abbr>
+                                </div>
+                            </dd>
+                            <dt>Hours</dt>
+                            <dd>
+                                <p><strong class="nowrap">8 am to 8 pm</strong> <small>Eastern time</small><br>
+                                    Monday to Friday</p>
+                                <p>Except <a href="/en/revenue-agency/services/tax/public-holidays.html">public holidays</a></p>
+                            </dd>
+                        </dl>
+                        <h4 id="alt-phone">Alternative phone numbers</h4>
+                        <p>Specific phone numbers for certain situations:</p>
+                        <ul class="list-unstyled lst-spcd">
+                            <li data-ajax-replace="#ajax-territories"> </li>
+                            <li data-ajax-replace="#ajax-accessibility"> </li>
+                        </ul>
+                    </details>
+                    <details class="mrgn-tp-lg">
+                        <summary class="py-2">
+                            <h4>Business account</h4>
+                        </summary>
+
+                        <h5>Information you will need before you call</h5>
+                        <ul class="fa-ul">
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Business number</li>
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Business name</li>
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Complete business address</li>
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>An assessed tax return, notice of assessment, other tax document, or be signed in to your CRA account</li>
+                        </ul>
+                        <div data-ajax-replace="#third-party"><a href="#third-party">Calling on behalf of someone else</a></div>
+                        <h4>Phone number</h4>
+                        <p><span class="fas fa-phone-square-alt fa-3x fa-pull-left mrgn-rght-md mrgn-bttm-md"></span> <span class="wb-inv">All of Canada and United States except Yukon, Northwest Territories and
+                                Nunavut, see below for specified numbers</span> <strong class="nowrap fa-lg"><a href="tel:18009595525" class="no-undrln">1-800-959-5525<span class="wb-inv"> (opens up phone application)</span></a></strong><br>
+                            To speak with a live service agent</p>
+                        <p>Use an <a href="#alt-phone">alternative phone number</a> if you live in a Canadian territory, are outside of Canada or the U.S., or use assistive technology.</p>
+                        <h5>Live service agents</h5>
+                        <p>Service agents available to help with your tax and benefit questions.</p>
+                        <dl class="dl-horizontal brdr-0 mrgn-bttm-xl">
+                            <dt>Wait times</dt>
+                            <dd>
+                                <div class="small nowrap"><strong>Wait time: </strong><span data-json-replace="#[waittime]/business_en/value"><a class="wb-lbx" role="button" href="#waittime-lbx"><span class="wb-inv">Wait times are</span> Not
+                                            available</a></span></div>
+                                <div class="small nowrap"><strong>Updated: </strong><span data-json-replace="#[waittime]/updatedatetext_en/value"><span class="wb-inv">Wait times are
+                                            not available </span>--</span>
+                                    <abbr title="Eastern time">ET</abbr>
+                                </div>
+                            </dd>
+                            <dt>Hours</dt>
+                            <dd>
+                                <p><strong class="nowrap">8 am to 8 pm</strong> <small>Eastern time</small><br>
+                                    Monday to Friday</p>
+                                <p>Except <a href="/en/revenue-agency/services/tax/public-holidays.html">public holidays</a></p>
+                            </dd>
+                        </dl>
+                        <h4 id="alt-phone">Alternative phone numbers</h4>
+                        <p>Specific phone numbers for certain situations:</p>
+                        <ul class="list-unstyled lst-spcd">
+                            <li>
+                                <details>
+                                    <summary>Yukon, Northwest Territories and Nunavut residents</summary>
+                                    <p><strong class="nowrap"><a href="tel:18668411876" class="no-undrln">1-866-841-1876<span class="wb-inv"> (opens up phone application)</span></a></strong> </p>
+                                    <p>Only use this number if your area code is 867. If your area code is something else, call the general number at <span class="nowrap">1-800-959-5525</span>.</p>
+                                    <p>Service hours for <span class="nowrap">1-866-841-1876</span> are the same as those mentioned above for live service agents. You will be connected almost immediately.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Located outside of Canada and the U.S.</summary>
+                                    <p><strong class="nowrap"><span class="fas fa-phone-square-alt fa-lg  mrgn-rght-sm"></span><a href="tel:16139408497" class="no-undrln">1-613-940-8497<span class="wb-inv"> (opens up phone application)</span></a></strong> </p>
+                                    <p>The CRA only accepts collect calls made through a phone operator. Once your call is connected, you might hear a beep and experience a short delay.</p>
+                                    <p>Wait times and service hours are the same as those mentioned above for live service agents.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>TTY (Teletypewriter) and Canada VRS (Video Relay Service)</summary>
+                                    <dl class="dl-horizontal brdr-0" id="tty">
+                                        <dt>TTY number</dt>
+                                        <dd>1-800-665-0354</dd>
+                                        <dt>Canada VRS registration</dt>
+                                        <dd>
+                                            <p>Download the <a href="https://srvcanadavrs.ca/en/get-the-app/">VRS Canada app</a> to use the VRS phone line.</p>
+                                            <p>For more information, refer to <a href="https://srvcanadavrs.ca/en/">Canada VRS</a>.</p>
+                                        </dd>
+                                    </dl>
+                                    <p>Service hours are the same as those mentioned above for live service agents. You will be connected almost immediately.</p>
+                                </details>
+                            </li>
+                        </ul>
+                    </details>
+                    <details class="mrgn-tp-lg mrgn-bttm-lg">
+                        <summary class="py-2">
+                            <h4>Part XIII non-resident withholding accounts</h4>
+                        </summary>
+
+                        <h5>Information you will need before you call</h5>
+                        <ul class="fa-ul">
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Individual Tax Number</li>
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Full name and date of birth</li>
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>Complete address</li>
+                            <li><span class="fa-li text-success"><span class="fas fa-check"></span></span>A valid tax document</li>
+                        </ul>
+                        <div data-ajax-replace="#third-party"><a href="#third-party">Calling on behalf of someone else</a></div>
+                        <h4>Phone number</h4>
+                        <p><span class="fas fa-phone-square-alt fa-3x fa-pull-left mrgn-rght-md mrgn-bttm-md"></span> <span class="wb-inv">All of Canada and United States</span> <strong class="nowrap fa-lg"><a href="tel:18552845946" class="no-undrln">1-855-284-5946<span class="wb-inv"> (opens up phone application)</span></a></strong><br>
+                            To speak with a live service agent</p>
+                        <p>Use an <a href="#alt-phone">alternative phone number</a> if you are outside of Canada or the U.S., or use assistive technology.</p>
+                        <h5>Live service agents</h5>
+                        <p>Service agents are also available to help with your tax and benefit questions.</p>
+                        <dl class="dl-horizontal brdr-0 mrgn-bttm-xl">
+                            <dt>Wait times</dt>
+                            <dd>
+                                <div class="small nowrap"><strong>Wait time: </strong><span data-json-replace="#[waittime]/partxiii_en/value"><a class="wb-lbx" role="button" href="#waittime-lbx"><span class="wb-inv">Wait times are</span> Not
+                                            available</a></span></div>
+                                <div class="small nowrap"><strong>Updated: </strong><span data-json-replace="#[waittime]/updatedatetext_en/value"><span class="wb-inv">Wait times are
+                                            not available </span>--</span>
+                                    <abbr title="Eastern time">ET</abbr>
+                                </div>
+                            </dd>
+                            <dt>Hours</dt>
+                            <dd>
+                                <p><strong class="nowrap">8 am to 8 pm</strong> <small>Eastern time</small><br>
+                                    Monday to Friday</p>
+                                <p>Except <a href="/en/revenue-agency/services/tax/public-holidays.html">public holidays</a></p>
+                            </dd>
+                        </dl>
+                        <h4 id="alt-phone">Alternative phone numbers</h4>
+                        <p>Specific phone numbers for certain situations:</p>
+                        <ul class="list-unstyled lst-spcd">
+                            <li>
+                                <details>
+                                    <summary>Located outside of Canada and the U.S.</summary>
+                                    <p><strong class="nowrap"><span class="fas fa-phone-square-alt fa-lg  mrgn-rght-sm"></span><a href="tel:16139408499" class="no-undrln">1-613-940-8499<span class="wb-inv"> (opens up phone application)</span></a></strong> </p>
+                                    <p>The CRA only accepts collect calls made through a phone operator. Once your call is connected, you might hear a beep and experience a short delay.</p>
+                                    <p>Wait times and service hours are the same as those mentioned above for live service agents.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>TTY (Teletypewriter) and Canada VRS (Video Relay Service)</summary>
+                                    <dl class="dl-horizontal brdr-0" id="tty">
+                                        <dt>TTY number</dt>
+                                        <dd>1-800-665-0354</dd>
+                                        <dt>Canada VRS registration</dt>
+                                        <dd>
+                                            <p>Download the <a href="https://srvcanadavrs.ca/en/get-the-app/">VRS Canada app</a> to use the VRS phone line.</p>
+                                            <p>For more information, refer to <a href="https://srvcanadavrs.ca/en/">Canada VRS</a>.</p>
+                                        </dd>
+                                    </dl>
+                                    <p>Service hours are the same as those mentioned above for live service agents. You will be connected almost immediately.</p>
+                                </details>
+                            </li>
+                        </ul>
+                    </details>
+            </details>
+                           </div>
+            </div>
+		</div>
+</div>
+</section>
+
+      
+			<p id="end-no" class="results hidden fade in"><a href="#mid-screen-no" aria-controls="mid-screen-no"  role="button" class="wb-lbx btn btn-primary btn-lg h3 mrgn-tp-0 py-3 px-3">Here is the answer to no</a></p>
+	<!--div id="payments-confirm-correct" class="hidden fade in">
 			<div class="panel brdr-rds-0 panel-info" role="region" aria-label="Answer">
                 <header class="panel-heading max-content brdr-rght brdr-bttm brdr-rds-0">
                     <h3 class="panel-title">Result</h3>
@@ -258,17 +651,73 @@ input[type=radio] {
                <p>Result goes here.</p>    
                 </div>
             </div>
-		</div>
+		</div//-->
 		</div>
 		
     </section>
 </div>
+  
+
+     
+<section id="mid-screen-yes" class="mfp-hide modal-dialog modal-content overlay-def wb-popup-mid max-content">
+<header class="modal-header">
+	<h2 class="modal-title">Result for yes</h2>
+</header>
+<div class="modal-body container">
+	<p>You have reached the end, thank you.</p>
+</div>
+</section>
+<section id="mid-screen-no" class="mfp-hide modal-dialog modal-content overlay-def wb-popup-mid max-content">
+<header class="modal-header">
+	<h2 class="modal-title">Result for no</h2>
+</header>
+<div class="modal-body container">
+	<p>You have reached the end, thank you.</p>
+</div>
+</section>
+
+  
+
+  <div class="well well-sm brdr-rds-0">
+<div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+  
+                <h2 class="h3">Address and location finder</h2>
+                <p>Find a mailing address or office location</p>
+                <a href="/en/revenue-agency/corporate/contact-information/tax-services-offices-tax-centres.html">Find
+                    an address</a>
+            </div>
+            <!--
+            <div class="col-lg-4">
+                <h2 class="h3">Calculate your benefits</h2>
+                <p>Find benefits you may be able to get and how much your payments may be</p>
+                <a href="/content/canadasite/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html">Benefits calculator</a>
+            </div>
+      
+            <div class="col-lg-4">
+  
+                <h2 class="h3">Check standard processing times</h2>
+                <p>Check how long it will take to process tax-related requests</p>
+                <p><a href="/en/revenue-agency/corporate/contact-information/check-cra-processing-times.html">Check
+                        CRA processing times</a></p>
+            </div>//-->
+            <div class="col-lg-6">
+  
+                <h2 class="h3">Verify if the CRA called</h2>
+                <p>Confirm if a callback number is from the CRA.</p>
+                <a href="/en/revenue-agency/corporate/scams-fraud/verify-cra-contact.html#h2">Verify
+                    a CRA callback number</a>
+            </div>
+			  -->
+        </div>
+    </div>
   </div>
 
 <div class="container">
 	
-    <h2 id="assistance" class="wb-inv">Assistance by phone</h2>
- <details class="max-content"><summary><span class="fas fa-phone-alt mrgn-rght-sm"></span>Assistance by phone</summary>
+    <h2 id="assistance">Assistance by phone</h2>
+ <details class="max-content mrgn-tp-xl"><summary>Phone directory</summary>
   <h3>Step 1. If you’re calling about your account, have the following information ready</h3>
     <div class="mrgn-tp-lg beforeCall">
         <label for="input1" class="container-checks"> <input id="input1" class="btnCheck" type="checkbox" /> Social Insurance Number (or business number) <span class="checkmark"></span> </label>
@@ -282,7 +731,7 @@ input[type=radio] {
         </div>
     </div>
  <h3>Step 2. Find the phone number you need to call</h3>
- <p>List of phone numbers here</p>
+ <div data-ajax-replace="https://www.canada.ca/en/revenue-agency/corporate/contact-information.html#tbl-personal"></div>
  </details>  
 </div>
 
@@ -390,3 +839,133 @@ input[type=radio] {
 		  }
 		});
 			   </script>
+<script>
+  'use strict';
+
+class TabsAutomatic {
+  constructor(groupNode) {
+    this.tablistNode = groupNode;
+
+    this.tabs = [];
+
+    this.firstTab = null;
+    this.lastTab = null;
+
+    this.tabs = Array.from(this.tablistNode.querySelectorAll('[role=tab]'));
+    this.tabpanels = [];
+
+    for (var i = 0; i < this.tabs.length; i += 1) {
+      var tab = this.tabs[i];
+      var tabpanel = document.getElementById(tab.getAttribute('aria-controls'));
+
+      tab.tabIndex = -1;
+      tab.setAttribute('aria-selected', 'false');
+      this.tabpanels.push(tabpanel);
+
+      tab.addEventListener('keydown', this.onKeydown.bind(this));
+      tab.addEventListener('click', this.onClick.bind(this));
+
+      if (!this.firstTab) {
+        this.firstTab = tab;
+      }
+      this.lastTab = tab;
+    }
+
+    this.setSelectedTab(this.firstTab, false);
+  }
+
+  setSelectedTab(currentTab, setFocus) {
+    if (typeof setFocus !== 'boolean') {
+      setFocus = true;
+    }
+    for (var i = 0; i < this.tabs.length; i += 1) {
+      var tab = this.tabs[i];
+      if (currentTab === tab) {
+        tab.setAttribute('aria-selected', 'true');
+        tab.removeAttribute('tabindex');
+        this.tabpanels[i].open = true;
+        if (setFocus) {
+          tab.focus();
+        }
+      } else {
+        tab.setAttribute('aria-selected', 'false');
+        tab.tabIndex = -1;
+        this.tabpanels[i].open = false;
+      }
+    }
+  }
+
+  setSelectedToPreviousTab(currentTab) {
+    var index;
+
+    if (currentTab === this.firstTab) {
+      this.setSelectedTab(this.lastTab);
+    } else {
+      index = this.tabs.indexOf(currentTab);
+      this.setSelectedTab(this.tabs[index - 1]);
+    }
+  }
+
+  setSelectedToNextTab(currentTab) {
+    var index;
+
+    if (currentTab === this.lastTab) {
+      this.setSelectedTab(this.firstTab);
+    } else {
+      index = this.tabs.indexOf(currentTab);
+      this.setSelectedTab(this.tabs[index + 1]);
+    }
+  }
+
+  /* EVENT HANDLERS */
+
+  onKeydown(event) {
+    var tgt = event.currentTarget,
+      flag = false;
+
+    switch (event.key) {
+      case 'ArrowLeft':
+        this.setSelectedToPreviousTab(tgt);
+        flag = true;
+        break;
+
+      case 'ArrowRight':
+        this.setSelectedToNextTab(tgt);
+        flag = true;
+        break;
+
+      case 'Home':
+        this.setSelectedTab(this.firstTab);
+        flag = true;
+        break;
+
+      case 'End':
+        this.setSelectedTab(this.lastTab);
+        flag = true;
+        break;
+
+      default:
+        break;
+    }
+
+    if (flag) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+  }
+
+  onClick(event) {
+    this.setSelectedTab(event.currentTarget);
+  }
+}
+
+// Initialize tablist
+
+window.addEventListener('load', function () {
+  var tablists = document.querySelectorAll('[role=tablist].automatic');
+  for (var i = 0; i < tablists.length; i++) {
+    new TabsAutomatic(tablists[i]);
+  }
+});
+
+    </script>
