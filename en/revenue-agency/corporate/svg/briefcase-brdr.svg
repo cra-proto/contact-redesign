@@ -27,6 +27,9 @@
       .tile-padding {
         fill: #fff;
       }
+      #interactive-contact fieldset:first-of-type .radio > label:hover  .tile-padding {
+      fill: aliceblue;
+      }
     </style>
   </defs>
   <g id="tiles">
