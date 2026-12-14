@@ -20,7 +20,7 @@
 
       .cls-3 {
         fill: none;
-        stroke: #58a6dc;
+        stroke:  #005776;
         stroke-miterlimit: 10;
       }
 
