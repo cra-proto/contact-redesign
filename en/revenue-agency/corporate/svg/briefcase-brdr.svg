@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 315">
   <defs>
     <style>
+      .tiles {fill: #fff;}
       .cls-1 {
         fill: #005776;
       }
@@ -19,12 +19,18 @@
       }
 
       .cls-3 {
+        fill: #fff;
         stroke: #58a6dc;
         stroke-miterlimit: 10;
+      }
+
+      .tile-padding {
+        fill: #fff;
       }
     </style>
   </defs>
   <g id="tiles">
+    <rect class="tile-padding" x="19.5" y="19.5" width="276" height="276" rx="84.48" ry="84.48" transform="translate(380.24 157.5) rotate(135)"/>
     <rect class="cls-3" x="29.5" y="29.5" width="256" height="256" rx="74.48" ry="74.48" transform="translate(380.24 157.5) rotate(135)"/>
   </g>
   <g id="icons">
