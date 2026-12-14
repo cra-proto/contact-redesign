@@ -27,8 +27,8 @@
       .tile-padding {
         fill: #fff;
       }
-      .tile-padding:hover {
-      fill: aliceblue;
+   .contact-img:hover .tile-padding {
+      color: aliceblue;
       }
     </style>
   </defs>
