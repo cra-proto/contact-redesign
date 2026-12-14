@@ -3,11 +3,11 @@
   <defs>
     <style>
       .cls-1 {
-        stroke: #58a6dc;
+        stroke: #005776;
       }
 
       .cls-1, .cls-2 {
-        fill: #005776;
+        fill: #58a6dc;
         stroke-miterlimit: 10;
         stroke-width: 8px;
       }
