@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 315">
+<svg xmlns="http://www.w3.org/2000/svg" width="91.56" height="60" viewBox="58.53 92.65 197.94 129.71">
   <defs>
     <style>
       .cls-1 {
@@ -16,16 +15,8 @@
         stroke: #005776;
         stroke-linejoin: round;
       }
-
-      .cls-2 {
-        stroke: none;
-        stroke-miterlimit: 10;
-      }
     </style>
   </defs>
-  <g id="tiles">
-    <rect class="cls-2" x="29.5" y="29.5" width="256" height="256" rx="74.48" ry="74.48" transform="translate(380.24 157.5) rotate(135)"/>
-  </g>
   <g id="icons">
     <g>
       <rect class="cls-3" x="64.53" y="98.65" width="185.94" height="117.71" rx="15.17" ry="15.17"/>
