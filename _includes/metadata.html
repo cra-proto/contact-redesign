@@ -8,7 +8,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="{{ page.twitterTitle }}"/>
 <meta name="twitter:image" content="{{ page.twitterImage }}"/>
-<meta name="twitter:description" content="{{ page.twitterImage }}"/>
+<meta name="twitter:description" content="{{ page.twitterDescription }}"/>
 <meta name="dcterms.issued" content="{{ page.dateIssued | default: page.date }}">
 <meta name="dcterms.modified" content="{% if page.dateModified %}{{ page.dateModified }}{% else %}{{ page.dateIssued | default: page.date }}{% endif %}">{% if page.robots != blank %}{% assign robots_content = page.robots | default: site.robots %}{% if robots_content != blank %}
 <meta name="robots" content="{{ robots_content }}">{% endif %}{% endif %}
