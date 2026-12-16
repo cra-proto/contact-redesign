@@ -73,17 +73,17 @@ body.wb-modal {
         column-gap: 14px;
 		row-gap: 14px;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: auto 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 1fr;
         grid-template-rows: auto;
     }
     #interactive-contact fieldset:first-of-type > legend {
         grid-column: 1/3;
 		margin-bottom: 0;
     }
-    #interactive-contact fieldset:first-of-type > .radio:last-child {
+ /*   #interactive-contact fieldset:first-of-type > .radio:last-child {
         grid-column-end: span 2;
-    }
+    }*/
 }
 /*#interactive-contact fieldset:first-of-type>legend {display:block; grid-column: 1/-1;}*/
 #interactive-contact fieldset:first-of-type input[type=radio] {
@@ -261,7 +261,7 @@ body.wb-modal {
             <div class="wb-fieldflow" data-wb-fieldflow='{"noForm": true, "isoptional": true, "renderas": "radio", "unhideelm": "#interactive-contact", "hideelm": "#loading", "base": {"isoptional": true, "renderas": "radio", "gcChckbxrdio": true, "live": true}, "default": {"action":"addClass", "source": ".results, #payments-confirm-correct, #result", "class": "hidden", "live": true}}'>
                 <p>What do you want to do?</p>
                 <ul>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/lock-closed.svg" class="img-responsive px-2" width="100%" height="100%"></span><span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Access your CRA account</span>
+                    <li<span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/lock-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Access your CRA account</span>
 						<!--CRA account sub-menu//-->
                         <div class="wb-fieldflow-sub">
                             <p>What are you trying to do?</p>
@@ -273,7 +273,7 @@ body.wb-modal {
                             </ul>
                         </div>
                     </li>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/id-card.svg" class="img-responsive px-2" width="100%" height="100%"></span> <span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Check status or update information</span>
+                    <li><span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/id-card-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Check status or update information</span>
                         <div class="wb-fieldflow-sub">
                             <p>What are you trying to do?</p>
                             <ul>
@@ -347,7 +347,70 @@ body.wb-modal {
                             </ul>
                         </div>
                     </li>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/hand-holding-checkmark.svg" class="img-responsive px-2" width="100%" height="100%"></span> <span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Get help with taxes, benefits, credits and savings plans</span>
+					      <li><span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/dollar-sign-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Send or receive a payment</span>
+                        <div class="wb-fieldflow-sub">
+                            <p>What kind of payment method do you need help with?</p>
+                            <ul>
+                                <li>Sending a payment to the CRA <!--send payment sub-menu//-->
+                                    <div class="wb-fieldflow-sub">
+                                        <p>What do you need help with?</p>
+                                        <ul>
+                                            <li>Finding the right payment method</li>
+                                            <li>Finding a due date for a payment</li>
+                                            <li data-wb-fieldflow='{"action": "toggle", "toggle": "#result"}'>Confirming or correcting a payment</li>
+                                            <li>You are not able to pay the amount</li>
+                                            <li>It's about something else regarding payments</li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li>Receiving a payment from the CRA <!--receive payment sub-menu //-->
+                                    <div class="wb-fieldflow-sub">
+                                        <p>What is the payment your expecting connected to?</p>
+                                        <ul>
+                                            <li>Personal taxes and benefits <!--receive payment personal sub-menu //-->
+                                                <div class="wb-fieldflow-sub">
+                                                    <p>What kind of payment are you expecting?</p>
+                                                    <ul>
+                                                        <li>A benefit or tax credit <!--benefit receive payment sub-menu//-->
+                                                            <div class="wb-fieldflow-sub">
+                                                                <p>Which benefit or tax credit are you expecting a payment for?</p>
+                                                                <ul>
+                                                                    <li>Disability tax credit (DTC)</li>
+                                                                    <li>Canada child benefit (CCB)</li>
+                                                                    <li>Canada Groceries and Essentials Benefit (CGEB)</li>
+                                                                    <li>Employment Insurance (EI) or Old Age Security (OAS)</li>
+                                                                    <li>Other benefits, rebates and credits</li>
+                                                                </ul>
+                                                            </div>
+                                                        </li>
+                                                        <li>A tax refund</li>
+                                                        <li>Update your contact or banking information</li>
+                                                        <li>Find a specific CRA processing time</li>
+                                                        <li>It's another type of payment issue</li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                            <li>Business taxes 
+                                                <!-- business payment recieve sub-menu//-->
+                                                <div class="wb-fieldflow-sub">
+                                                    <p>What kind of business payment are you expecting?</p>
+                                                    <ul>
+                                                        <li>Processing payroll and taxable benefits for employees</li>
+                                                        <li>Corporate (T2) tax refund</li>
+                                                        <li>GST refunds and rebates</li>
+                                                        <li>Update your contact or direct deposit information</li>
+                                                        <li>Another type of business payment</li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                            <li>It's about something else regarding payments</li>
+                                        </ul>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/hand-holding-checkmark-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Get help with taxes, benefits, credits and savings plans</span>
                         <div class="wb-fieldflow-sub">
                             <p>What do you want help with?</p>
                             <ul>
@@ -415,70 +478,8 @@ body.wb-modal {
                             </ul>
                         </div>
                     </li>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/dollar-sign.svg" class="img-responsive px-2" width="100%" height="100%"></span> <span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Send or receive a payment</span>
-                        <div class="wb-fieldflow-sub">
-                            <p>What kind of payment method do you need help with?</p>
-                            <ul>
-                                <li>Sending a payment to the CRA <!--send payment sub-menu//-->
-                                    <div class="wb-fieldflow-sub">
-                                        <p>What do you need help with?</p>
-                                        <ul>
-                                            <li>Finding the right payment method</li>
-                                            <li>Finding a due date for a payment</li>
-                                            <li data-wb-fieldflow='{"action": "toggle", "toggle": "#result"}'>Confirming or correcting a payment</li>
-                                            <li>You are not able to pay the amount</li>
-                                            <li>It's about something else regarding payments</li>
-                                        </ul>
-                                    </div>
-                                </li>
-                                <li>Receiving a payment from the CRA <!--receive payment sub-menu //-->
-                                    <div class="wb-fieldflow-sub">
-                                        <p>What is the payment your expecting connected to?</p>
-                                        <ul>
-                                            <li>Personal taxes and benefits <!--receive payment personal sub-menu //-->
-                                                <div class="wb-fieldflow-sub">
-                                                    <p>What kind of payment are you expecting?</p>
-                                                    <ul>
-                                                        <li>A benefit or tax credit <!--benefit receive payment sub-menu//-->
-                                                            <div class="wb-fieldflow-sub">
-                                                                <p>Which benefit or tax credit are you expecting a payment for?</p>
-                                                                <ul>
-                                                                    <li>Disability tax credit (DTC)</li>
-                                                                    <li>Canada child benefit (CCB)</li>
-                                                                    <li>Canada Groceries and Essentials Benefit (CGEB)</li>
-                                                                    <li>Employment Insurance (EI) or Old Age Security (OAS)</li>
-                                                                    <li>Other benefits, rebates and credits</li>
-                                                                </ul>
-                                                            </div>
-                                                        </li>
-                                                        <li>A tax refund</li>
-                                                        <li>Update your contact or banking information</li>
-                                                        <li>Find a specific CRA processing time</li>
-                                                        <li>It's another type of payment issue</li>
-                                                    </ul>
-                                                </div>
-                                            </li>
-                                            <li>Business taxes 
-                                                <!-- business payment recieve sub-menu//-->
-                                                <div class="wb-fieldflow-sub">
-                                                    <p>What kind of business payment are you expecting?</p>
-                                                    <ul>
-                                                        <li>Processing payroll and taxable benefits for employees</li>
-                                                        <li>Corporate (T2) tax refund</li>
-                                                        <li>GST refunds and rebates</li>
-                                                        <li>Update your contact or direct deposit information</li>
-                                                        <li>Another type of business payment</li>
-                                                    </ul>
-                                                </div>
-                                            </li>
-                                            <li>It's about something else regarding payments</li>
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/document-maple-leaf.svg" class="img-responsive px-2" width="100%" height="100%"></span> <span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Send or receive a document</span>
+              
+                    <li><span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/document-maple-leaf-brdr.svg" class="img-responsive" width="100%" height="100%"></span><span class="pull-left col-xs-9 h4 mrgn-tp-sm mrgn-bttm-0 pr-0">Send or receive a document</span>
                         <div class="wb-fieldflow-sub">
                             <p>Are you looking to send or receive a document?</p>
                             <ul>
@@ -507,7 +508,7 @@ body.wb-modal {
                             </ul>
                         </div>
                     </li>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/briefcase.svg" class="img-responsive px-2"  width="100%" height="100%"></span> <span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Get help for your business</span> <!--Business sub-menu//-->
+                    <li><span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/briefcase-brdr.svg"  width="100%" height="100%"></span><span class="col-xs-9 contact-label pl-0">Get help for your business</span> <!--Business sub-menu//-->
                         <div class="wb-fieldflow-sub">
                             <p>What do you need help with for your business?</p>
                             <ul>
@@ -520,7 +521,7 @@ body.wb-modal {
                             </ul>
                         </div>
                     </li>
-                    <li> <span class="pull-left col-xs-3 col-sm-2 col-md-1 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/question-mark.svg"  class="img-responsive px-2" width="100%" height="100%"></span> <span class="pull-left col-xs-9 col-sm-10 col-md-11 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">It's about something else</span>
+                    <li><span class="col-xs-3 pull-left contact-img pl-2 pl-sm-4 pr-0"><img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/borders/question-mark-brdr.svg"  width="100%" height="100%"></span><span class="col-xs-9 contact-label pl-0">It's about something else</span>
                         <div class="wb-fieldflow-sub">
                             <p>What are you looking to do?</p>
                             <ul>
