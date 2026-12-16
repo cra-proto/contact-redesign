@@ -88,6 +88,10 @@
     "destination": "/contact-redesign/en/revenue-agency/corporate/contact-information.html"
   },
   {
+    "origin": "https://www.canada.ca/en/revenue-agency/corporate/contact-information/check-cra-processing-times.html", 
+    "destination": "/contact-redesign/en/revenue-agency/corporate/contact-information/check-cra-processing-times.html"
+  }, 
+  {
     "origin": "https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/confirm-payment.html",
     "destination": "/contact-redesign/en/revenue-agency/services/payments/payments-cra/confirm-payment.html"
   },
