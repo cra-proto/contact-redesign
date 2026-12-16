@@ -181,16 +181,16 @@ body.wb-modal {
 </style>
 <div class="container">
     <h1 property="name" id="wb-cont" dir="ltr" class="mrgn-bttm-lg">Contact the Canada Revenue Agency (CRA)</h1>
-	<p>The CRA has several support options and many phone number for its tax and benefit services.</p>
+	<p>The CRA has several support options and phone numbers to help you find an answer or resolve a problem.</p>
     <section data-ajax-replace="https://www.canada.ca/content/dam/cra-arc/includes/chatbot.txt#eng"></section>
     <section data-ajax-replace="https://www.canada.ca/content/dam/cra-arc/includes/eservices-outage.txt#contact-outage-2-en"></section>
     <!-- <section data-ajax-replace="/content/dam/cra-arc/includes/regain-access.txt#regain-en"></section> --> 
     <!--<section data-ajax-replace="/content/dam/cra-arc/includes/strike.txt#en"></section> --> 
     <!-- <section data-ajax-replace="/content/dam/cra-arc/includes/bn.txt#en"></section> --> 
 </div>
-<div class="well well-sm brdr-rds-0">
+<div class="well well-sm brdr-rds-0 pt-4">
     <div class="container">
-        <h2 class="mrgn-tp-0">Answers to current questions</h2>
+        <h2 class="wb-inv">Answers to current issues</h2>
         <ul class="list-unstyled lst-spcd">
             <li>
                 <div class="panel panel-info brdr-rds-0 panel-body">
@@ -265,7 +265,7 @@ body.wb-modal {
             <div class="wb-fieldflow" data-wb-fieldflow='{"noForm": true, "isoptional": true, "renderas": "radio", "unhideelm": "#interactive-contact", "hideelm": "#loading", "base": {"isoptional": true, "renderas": "radio", "gcChckbxrdio": true, "live": true}, "default": {"action":"addClass", "source": ".results, #payments-confirm-correct, #result", "class": "hidden", "live": true}}'>
                 <p>What do you want to do?</p>
                 <ul>
-                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/lock-closed.svg" class="img-responsive px-2" width="100%" height="100%"></span><span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Get help accessing your CRA account</span>
+                    <li> <span class="pull-left col-xs-3 col-md-2 max-content pl-1 pr-3 mrgn-tp-sm"> <img alt="" src="/contact-redesign/en/revenue-agency/corporate/svg/lock-closed.svg" class="img-responsive px-2" width="100%" height="100%"></span><span class="pull-left col-xs-9 col-md-10 h4 mrgn-tp-sm mrgn-bttm-0 pl-0 pr-2">Access your CRA account</span>
 						<!--CRA account sub-menu//-->
                         <div class="wb-fieldflow-sub">
                             <p>What are you trying to do?</p>
@@ -947,30 +947,16 @@ body.wb-modal {
     </div>
 </div>
 <div class="container">
-    <h2 id="assistance" class="h3">Assistance by phone</h2>
+    <h2 id="assistance" class="h3 mrgn-tp-0">Assistance by phone</h2>
     <details class="max-content">
         <summary>CRA phone directory</summary>
-        <h3>Step 1. If you’re calling about your account, have the following information ready</h3>
-        <div class="mrgn-tp-lg beforeCall">
-            <label for="input1"	       class="container-checks">
-                <input id="input1" class="btnCheck" type="checkbox"/>
-                Social Insurance Number (or business number) <span class="checkmark"></span> </label>
-            <label for="input2"	       class="container-checks">
-                <input id="input2" class="btnCheck" type="checkbox"/>
-                Full name and date of birth (or business name) <span class="checkmark"></span> </label>
-            <label for="input3"	       class="container-checks">
-                <input id="input3" class="btnCheck" type="checkbox"/>
-                Your complete address (or complete business address) <span class="checkmark"></span> </label>
-            <label for="input4"	       class="container-checks">
-                <input id="input4" class="btnCheck" type="checkbox"/>
-                Your personal (or business) account open or an assessed return, notice of assessment, reassessment, or other tax document<span class="checkmark"></span> </label>
-            <div id="check-message">
-                <div class="alert alert-warning">
-                    <p>You need all of the above to call about an account</p>
-                </div>
-            </div>
-        </div>
-        <h3>Step 2. Find the phone number you need to call</h3>
+        <h3>Before you call</h3>
+        <ul><li>Social Insurance Number (or business number)</li>
+            <li>Full name and date of birth (or business name)</li>
+            <li>Your complete address (or complete business address)</li>
+            <li>Your personal (or business) account open or an assessed return, notice of assessment, reassessment, or other tax document</li>
+		</ul>
+        <h3>Find the number</h3>
         <div data-ajax-replace="https://www.canada.ca/en/revenue-agency/corporate/contact-information.html#tbl-personal"></div>
     </details>
 </div>
