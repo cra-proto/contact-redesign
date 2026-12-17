@@ -87,11 +87,17 @@
   {%- if ch == "/" -%}
     {%- assign src_filename = p.path | split: "/" | last -%}
     {%- assign src_parts = src_filename | split: "." -%}
-    {%- assign src_base = src_parts | first | downcase -%}
-    {%- assign src_ext = src_parts | last | downcase -%}
-    {%- assign valid_exts = "md,markdown,mkdown,mkdn,mkd,html,htm" | split: "," -%}
-    {%- if (src_base == "index" or src_base == "readme") and valid_exts contains src_ext -%}
-      {%- assign tree_path = tree_path | append: src_filename -%}
+    {%- if src_parts.size > 1 -%}
+      {%- assign src_ext = src_parts | last | downcase -%}
+      {%- assign ext_with_dot_len = src_ext.size | plus: 1 -%}
+      {%- assign base_len = src_filename.size | minus: ext_with_dot_len -%}
+      {%- assign src_base = src_filename | slice: 0, base_len | downcase -%}
+      {%- assign valid_exts = "md,markdown,mkdown,mkdn,mkd,html,htm" | split: "," -%}
+      {%- if (src_base == "index" or src_base == "readme") and valid_exts contains src_ext -%}
+        {%- assign tree_path = tree_path | append: src_filename -%}
+      {%- else -%}
+        {%- assign tree_path = tree_path | append: "index.html" -%}
+      {%- endif -%}
     {%- else -%}
       {%- assign tree_path = tree_path | append: "index.html" -%}
     {%- endif -%}
