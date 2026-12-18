@@ -319,9 +319,10 @@ body.wb-modal {
                                                             <div class="wb-fieldflow-sub">
                                                                 <p>Which benefit, rebate, or credit are you looking for?</p>
                                                                 <ul>
-                                                                    <li>Disability tax credit (DTC)</li>
+                                                                    <li data-wb-fieldflow='[{"action": "toggle", "toggle": "#result, #mail-tab-btn, #tabpanel-3"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#results-hdr>", "container": "#results-hdr-container"},{"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#common-problems", "container": "#cp-container"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#online-tab", "container": "#online-tab-container"},{"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#phone-tab", "container": "#phone-tab-container"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#mail-tab", "container": "#mail-tab-container"}]'>Disability tax credit (DTC)</li>
                                                                     <li>Canada child benefit (CCB)</li>
                                                                     <li>Canada Groceries and Essentials Benefit (CGEB)</li>
+																	 <li>Employment Insurance (EI) or Old Age Security (OAS)</li>
                                                                     <li>Other benefits, rebates and credits</li>
                                                                 </ul>
                                                             </div>
@@ -397,7 +398,6 @@ body.wb-modal {
                                                             <div class="wb-fieldflow-sub">
                                                                 <p>Which benefit or tax credit are you expecting a payment for?</p>
                                                                 <ul>
-                                                                    <li>Disability tax credit (DTC)</li>
                                                                     <li>Canada child benefit (CCB)</li>
                                                                     <li>Canada Groceries and Essentials Benefit (CGEB)</li>
                                                                     <li>Employment Insurance (EI) or Old Age Security (OAS)</li>
@@ -450,7 +450,7 @@ body.wb-modal {
                                             <li>Change your tax return</li>
                                             <li>Get a T1 form or guide</li>
                                             <li>File taxes for someone else</li>
-                                            <li>Get help with a benefit or tax credit</li>
+                                            <li data-wb-fieldflow='{"action": "append", "source": "#ff-help-benefit"}'>Get help with a benefit or tax credit</li>
                                             <li>Send or receive a payment</li>
                                             <li>Self-employed income or expenses</li>
                                             <li>I need help with something else in my tax return</li>
@@ -484,19 +484,7 @@ body.wb-modal {
 									</ul>
 								</div>
 								</li>	
-                                <li>A CRA benefit or tax credit 
-									<!--benefit help sub-menu//-->
-                                    <div class="wb-fieldflow-sub">
-                                        <p>Which benefit or credit do you need help with?</p>
-                                        <ul>
-                                            <li>Disability tax credit (DTC)</li>
-                                            <li>Canada child benefit (CCB)</li>
-                                            <li>Canada Groceries and Essentials Benefit (CGEB)</li>
-										  <li>Employment Insurance (EI) or Old Age Security (OAS)</li>
-											<li>Other benefits and credits</li>
-                                        </ul>
-                                    </div>
-                                </li>
+                                <li data-wb-fieldflow='{"action": "append", "source": "#ff-help-benefit"}'>A CRA benefit or tax credit</li>
                                 <li>A registered plan or savings account <!--registered/savings help  sub-menu//-->
                                     <div class="wb-fieldflow-sub">
                                         <p>Which plan or account do you need help with?</p>
@@ -622,6 +610,20 @@ body.wb-modal {
                 </ul>
             </div>
         </form>
+<!--Appended nodes//-->
+<div id="ff-help-benefit" class="hidden">
+	<p>Which benefit or credit do you need help with?</p>
+	<ul>
+		<li data-wb-fieldflow='[{"action": "toggle", "toggle": "#result, #mail-tab-btn, #tabpanel-3"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#results-hdr>", "container": "#results-hdr-container"},{"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#common-problems", "container": "#cp-container"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#online-tab", "container": "#online-tab-container"},{"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#phone-tab", "container": "#phone-tab-container"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/dtc.html#mail-tab", "container": "#mail-tab-container"}]'>Disability tax credit (DTC)</li>
+		<li>Canada child benefit (CCB)</li>
+		<li>Canada Groceries and Essentials Benefit (CGEB)</li>
+		<li>Employment Insurance (EI) or Old Age Security (OAS)</li>
+		<li>Other benefits and credits</li>
+	</ul>
+</div>
+		
+
+		
         <div id="end-results" class="hidden" data-wb-fieldflow='{"default": {"action":"addClass", "source": ".results", "class": "hidden", "live": true}}'>
             <p>Did you find the answer?</p>
             <ul>
