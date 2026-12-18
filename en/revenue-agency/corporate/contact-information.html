@@ -446,7 +446,7 @@ body.wb-modal {
                                     <div class="wb-fieldflow-sub">
                                         <p>What do you need help with?</p>
                                         <ul>
-                                            <li>Your personal tax return or refund</li>
+                                            <li data-wb-fieldflow='[{"action": "toggle", "toggle": "#result, #mail-tab-btn, #tabpanel-3"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/t1-return-refund.html#results-hdr>", "container": "#results-hdr-container"},{"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/t1-return-refund.html#common-problems", "container": "#cp-container"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/t1-return-refund.html#online-tab", "container": "#online-tab-container"},{"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/t1-return-refund.html#phone-tab", "container": "#phone-tab-container"}, {"action": "ajax", "url": "https://cra-test-arc.canada.ca/contact-cop-2026/en/revenue-agency/corporate/contact-information/t1-return-refund.html#mail-tab", "container": "#mail-tab-container"}]'>Your personal tax return or refund</li>
                                             <li>Change your tax return</li>
                                             <li>Get a T1 form or guide</li>
                                             <li>File taxes for someone else</li>
@@ -652,6 +652,9 @@ body.wb-modal {
                                 <li role="presentation">
                                     <button role="tab"   aria-selected="false"    class="btn-tab"    id="tab-2"    aria-controls="tabpanel-2"> <img alt=""   src="/contact-redesign/en/revenue-agency/corporate/svg/telephone2.svg"   class="img-responsive center-block mrgn-tp-sm mrgn-bttm-sm"   height="30"   width="45"> By phone</button>
                                 </li>
+								<li role="presentation" id="mail-tab-btn" class="hidden">
+                                    <button role="tab"   aria-selected="false"    class="btn-tab"    id="tab-2"    aria-controls="tabpanel-2"> <img alt=""   src="/contact-redesign/en/revenue-agency/corporate/svg/envelope.svg"   class="img-responsive center-block mrgn-tp-sm mrgn-bttm-sm"   height="30"   width="45"> By mail</button>
+                                </li>
                             </ul>
                         </div>
                         <div class="tabpanel-container">
@@ -663,6 +666,10 @@ body.wb-modal {
                             <details id="tabpanel-2"  class="brdr-0 mrgn-bttm-0"  role="tabpanel"  tabindex="0"  aria-labelledby="tab-2">
                                 <summary>By phone</summary>
                                <div id="phone-tab-container"></div>
+                            </details>
+							 <details id="tabpanel-3"  class="brdr-0 mrgn-bttm-0 hidden"  role="tabpanel"  tabindex="0"  aria-labelledby="tab-2">
+                                <summary>By mail</summary>
+                               <div id="mail-tab-container"></div>
                             </details>
                         </div>
                     </div>
