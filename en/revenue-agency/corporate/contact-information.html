@@ -834,27 +834,30 @@ body.wb-modal {
 		});
 </script//-->
 <script>
-	
-  'use strict';
+'use strict';
 
 class TabsAutomatic {
   constructor(groupNode) {
     this.tablistNode = groupNode;
 
-    this.tabs = [];
+    this.tabs = Array.from(
+      this.tablistNode.querySelectorAll('[role="tab"]')
+    );
+
+    this.tabpanels = [];
 
     this.firstTab = null;
     this.lastTab = null;
 
-    this.tabs = Array.from(this.tablistNode.querySelectorAll('[role=tab]'));
-    this.tabpanels = [];
-
-    for (var i = 0; i < this.tabs.length; i += 1) {
-      var tab = this.tabs[i];
-      var tabpanel = document.getElementById(tab.getAttribute('aria-controls'));
+    for (let i = 0; i < this.tabs.length; i++) {
+      const tab = this.tabs[i];
+      const tabpanel = document.getElementById(
+        tab.getAttribute('aria-controls')
+      );
 
       tab.tabIndex = -1;
       tab.setAttribute('aria-selected', 'false');
+
       this.tabpanels.push(tabpanel);
 
       tab.addEventListener('keydown', this.onKeydown.bind(this));
@@ -863,91 +866,139 @@ class TabsAutomatic {
       if (!this.firstTab) {
         this.firstTab = tab;
       }
+
       this.lastTab = tab;
     }
 
     this.setSelectedTab(this.firstTab, false);
   }
 
-  setSelectedTab(currentTab, setFocus) {
-    if (typeof setFocus !== 'boolean') {
-      setFocus = true;
+  setSelectedTab(currentTab, setFocus = true) {
+    if (!currentTab) {
+      return;
     }
-    for (var i = 0; i < this.tabs.length; i += 1) {
-      var tab = this.tabs[i];
+
+    for (let i = 0; i < this.tabs.length; i++) {
+      const tab = this.tabs[i];
+      const tabpanel = this.tabpanels[i];
+
       if (currentTab === tab) {
         tab.setAttribute('aria-selected', 'true');
         tab.removeAttribute('tabindex');
-        this.tabpanels[i].open = true;
+
+        if (tabpanel) {
+          tabpanel.open = true;
+        }
+
         if (setFocus) {
           tab.focus();
         }
       } else {
         tab.setAttribute('aria-selected', 'false');
         tab.tabIndex = -1;
-        this.tabpanels[i].open = false;
+
+        if (tabpanel) {
+          tabpanel.open = false;
+        }
       }
     }
   }
-reset() {
-  this.setSelectedTab(this.firstTab, false);
-}
-    
-    
-  setSelectedToPreviousTab(currentTab) {
-    var index;
 
-    if (currentTab === this.firstTab) {
-      this.setSelectedTab(this.lastTab);
-    } else {
-      index = this.tabs.indexOf(currentTab);
-      this.setSelectedTab(this.tabs[index - 1]);
+  // Reset to the first visible tab
+  reset() {
+    const firstVisibleTab = this.tabs.find(function (tab) {
+      return tab.getClientRects().length > 0;
+    });
+
+    if (firstVisibleTab) {
+      this.setSelectedTab(firstVisibleTab, false);
     }
+  }
+
+  setSelectedToPreviousTab(currentTab) {
+    const visibleTabs = this.getVisibleTabs();
+
+    if (!visibleTabs.length) {
+      return;
+    }
+
+    const index = visibleTabs.indexOf(currentTab);
+
+    const previousTab =
+      index <= 0
+        ? visibleTabs[visibleTabs.length - 1]
+        : visibleTabs[index - 1];
+
+    this.setSelectedTab(previousTab);
   }
 
   setSelectedToNextTab(currentTab) {
-    var index;
+    const visibleTabs = this.getVisibleTabs();
 
-    if (currentTab === this.lastTab) {
-      this.setSelectedTab(this.firstTab);
-    } else {
-      index = this.tabs.indexOf(currentTab);
-      this.setSelectedTab(this.tabs[index + 1]);
+    if (!visibleTabs.length) {
+      return;
     }
+
+    const index = visibleTabs.indexOf(currentTab);
+
+    const nextTab =
+      index === -1 || index === visibleTabs.length - 1
+        ? visibleTabs[0]
+        : visibleTabs[index + 1];
+
+    this.setSelectedTab(nextTab);
   }
 
-  /* EVENT HANDLERS */
+  getVisibleTabs() {
+    return this.tabs.filter(function (tab) {
+      return tab.getClientRects().length > 0;
+    });
+  }
+
+  // EVENT HANDLERS
 
   onKeydown(event) {
-    var tgt = event.currentTarget,
-      flag = false;
+    const tgt = event.currentTarget;
+    let handled = false;
 
     switch (event.key) {
       case 'ArrowLeft':
         this.setSelectedToPreviousTab(tgt);
-        flag = true;
+        handled = true;
         break;
 
       case 'ArrowRight':
         this.setSelectedToNextTab(tgt);
-        flag = true;
+        handled = true;
         break;
 
-      case 'Home':
-        this.setSelectedTab(this.firstTab);
-        flag = true;
-        break;
+      case 'Home': {
+        const visibleTabs = this.getVisibleTabs();
 
-      case 'End':
-        this.setSelectedTab(this.lastTab);
-        flag = true;
+        if (visibleTabs.length) {
+          this.setSelectedTab(visibleTabs[0]);
+        }
+
+        handled = true;
         break;
+      }
+
+      case 'End': {
+        const visibleTabs = this.getVisibleTabs();
+
+        if (visibleTabs.length) {
+          this.setSelectedTab(visibleTabs[visibleTabs.length - 1]);
+        }
+
+        handled = true;
+        break;
+      }
 
       default:
         break;
     }
 
-    if (flag) {
+    if (handled) {
       event.stopPropagation();
       event.preventDefault();
     }
@@ -958,38 +1009,47 @@ reset() {
   }
 }
 
-// Initialize tablist
-
 // Store initialized tab instances
 const tabInstances = [];
 
 // Initialize tablists
-window.addEventListener('load', function () {
-  const tablists = document.querySelectorAll('[role=tablist].automatic');
+function initializeTabs() {
+  const tablists = document.querySelectorAll(
+    '[role="tablist"].automatic'
+  );
 
   tablists.forEach(function (tablist) {
     tabInstances.push(new TabsAutomatic(tablist));
   });
-});
+}
 
-// Reset tabs when a Fieldflow radio button changes
-   $(document).on(
-    "change",
-    ".wb-fieldflow-init input[type='radio']",
-    function () {
-console.log("button clicked");
-  // Only respond to Fieldflow radio buttons
-  if (!event.target.closest('.wb-fieldflow')) {
+// Initialize once the DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeTabs);
+} else {
+  initializeTabs();
+}
+
+// Detect radio button changes
+document.addEventListener('change', function (event) {
+
+  if (!event.target.matches('input[type="radio"]')) {
     return;
   }
 
-  tabInstances.forEach(function (instance) {
-    instance.reset();
-  });
+  console.log('Radio button changed:', event.target);
 
-});
-document.addEventListener('change', function (event) {
-  console.log('Change detected:', event.target);
-});
+  // Wait until other synchronous event handlers have completed
+  setTimeout(function () {
+
+    tabInstances.forEach(function (instance) {
+      instance.reset();
+    });
+
+    console.log('Tabs reset');
+
+  }, 0);
+
+}, true);
 	
     </script>
