@@ -834,7 +834,10 @@ body.wb-modal {
 		});
 			   </script>
 <script>
-	
+	 $(document).on(
+    "change",
+    ".wb-fieldflow-init input[type='radio']",
+    function () {
   'use strict';
 
 class TabsAutomatic {
@@ -955,10 +958,7 @@ class TabsAutomatic {
 }
 
 // Initialize tablist
- $(document).on(
-    "change",
-    ".wb-fieldflow-init input[type='radio']",
-    function () {
+
 window.addEventListener('load', function () {
   var tablists = document.querySelectorAll('[role=tablist].automatic');
   for (var i = 0; i < tablists.length; i++) {
