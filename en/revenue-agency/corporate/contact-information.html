@@ -973,7 +973,10 @@ window.addEventListener('load', function () {
 });
 
 // Reset tabs when a Fieldflow radio button changes
-$(document).on('change', 'input[type="radio"]', function (event) {
+   $(document).on(
+    "change",
+    ".wb-fieldflow-init input[type='radio']",
+    function () {
 console.log("button clicked");
   // Only respond to Fieldflow radio buttons
   if (!event.target.closest('.wb-fieldflow')) {
