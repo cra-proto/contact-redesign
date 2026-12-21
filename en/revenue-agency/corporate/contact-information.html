@@ -834,10 +834,7 @@ body.wb-modal {
 		});
 			   </script>
 <script>
-	 $(document).on(
-    "change",
-    ".wb-fieldflow-init input[type='radio']",
-    function () {
+	
   'use strict';
 
 class TabsAutomatic {
@@ -892,7 +889,11 @@ class TabsAutomatic {
       }
     }
   }
-
+reset() {
+  this.setSelectedTab(this.firstTab, false);
+}
+    
+    
   setSelectedToPreviousTab(currentTab) {
     var index;
 
@@ -959,12 +960,29 @@ class TabsAutomatic {
 
 // Initialize tablist
 
-window.addEventListener('load', function () {
-  var tablists = document.querySelectorAll('[role=tablist].automatic');
-  for (var i = 0; i < tablists.length; i++) {
-    new TabsAutomatic(tablists[i]);
-  }
-});
-	});
+// Store initialized tab instances
+const tabInstances = [];
 
+// Initialize tablists
+window.addEventListener('load', function () {
+  const tablists = document.querySelectorAll('[role=tablist].automatic');
+
+  tablists.forEach(function (tablist) {
+    tabInstances.push(new TabsAutomatic(tablist));
+  });
+});
+
+// Reset tabs when a Fieldflow radio button changes
+$(document).on('change', 'input[type="radio"]', function (event) {
+
+  // Only respond to Fieldflow radio buttons
+  if (!event.target.closest('.wb-fieldflow')) {
+    return;
+  }
+
+  tabInstances.forEach(function (instance) {
+    instance.reset();
+  });
+
+});
     </script>
